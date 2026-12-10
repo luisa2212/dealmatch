@@ -68,3 +68,11 @@ REDIS_URL = env("REDIS_URL", "redis://localhost:6379/0")
 CELERY_BROKER_URL = REDIS_URL
 CELERY_RESULT_BACKEND = REDIS_URL
 CELERY_TIMEZONE = TIME_ZONE
+
+# --- Reglas de dominio (Fase 1). PROVISIONALES hasta cerrar docs/tdd/09_DECISIONES_PENDIENTES ---
+BASE_CURRENCY = "USD"                    # RN-1. D-05: otras monedas no compiten por Mejor precio.
+BEST_PRICE_SINGLE_OFFER = True           # D-10 pendiente.
+PRICE_HISTORY_RECORD_UNCHANGED = False   # D-09 pendiente: solo se guarda histórico si cambia el precio.
+MATCH_AUTO_APPROVE = True                # Propuesta: equivalentes exactos se aprueban solos (RN-4 lo permite).
+SEARCH_PAGE_SIZE = 20                    # Propuesta (T-SRC-010).
+SEARCH_MAX_PAGE_SIZE = 50
