@@ -42,3 +42,24 @@ Vue.js 3 · Vuetify 3 · Python + Django · Django REST Framework · PostgreSQL 
 ## Configuración
 
 Copiar `.env.example` a `.env` y completar los valores. `.env` nunca se sube al repositorio.
+
+## Entorno de desarrollo
+
+Requisitos: Docker + Docker Compose (o Python 3.12 y Node 20 para trabajar sin contenedores).
+
+```bash
+cp .env.example .env          # completar valores; .env nunca se sube
+docker compose up --build     # db, redis, api (:8000), worker, beat, frontend (:5173)
+```
+
+Sin Docker:
+
+```bash
+cd backend && python -m venv .venv && .venv/bin/pip install -r requirements/dev.txt
+.venv/bin/python -m pytest            # tests backend (settings: config.settings.test)
+cd ../frontend && npm install && npm test   # tests frontend (Vitest)
+```
+
+Settings por entorno: `config.settings.dev`, `config.settings.test`, `config.settings.prod` (en prod `DEBUG` siempre es `False` y faltar un secreto impide arrancar).
+
+Flujo de trabajo: ver [CONTRIBUTING.md](CONTRIBUTING.md) — rama → commits → Pull Request.
