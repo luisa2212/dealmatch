@@ -62,6 +62,11 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 REST_FRAMEWORK = {
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
+    "DEFAULT_PARSER_CLASSES": ["rest_framework.parsers.JSONParser"],
+    # API pública de solo lectura (T-API-015): las vistas solo definen GET.
+    "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.AllowAny"],
+    "EXCEPTION_HANDLER": "common.api.exception_handler",
+    "UNAUTHENTICATED_USER": None,
 }
 
 REDIS_URL = env("REDIS_URL", "redis://localhost:6379/0")
@@ -76,3 +81,4 @@ PRICE_HISTORY_RECORD_UNCHANGED = False   # D-09 pendiente: solo se guarda histó
 MATCH_AUTO_APPROVE = True                # Propuesta: equivalentes exactos se aprueban solos (RN-4 lo permite).
 SEARCH_PAGE_SIZE = 20                    # Propuesta (T-SRC-010).
 SEARCH_MAX_PAGE_SIZE = 50
+RECENT_OFFERS_LIMIT = 12                 # Propuesta (UI §2, T-API-012).

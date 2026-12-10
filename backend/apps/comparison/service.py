@@ -48,11 +48,16 @@ def compare(product) -> dict:
 
 
 def card_summary(product) -> dict:
-    """Precio mínimo comparable y nº de tiendas con oferta aprobada y vigente (T-CMP-014)."""
-    ofertas = list(comparable_offers(product))
-    precios = [o.current_price for o in ofertas if o.currency == settings.BASE_CURRENCY]
+    """Resumen para la tarjeta, derivado de compare() para que tarjeta y detalle
+    nunca discrepen (T-CMP-014, T-API-017). Sin Mejor precio (p. ej. empate, D-03)
+    se muestra la oferta comparable más baja, sin la marca."""
+    res = compare(product)
+    comparables = [o for o in res["offers"] if o["comparable"]]
+    elegida = next((o for o in comparables if o["is_best_price"]), comparables[0] if comparables else None)
     return {
-        "min_price": f"{min(precios):.2f}" if precios else None,
+        "min_price": elegida["price"] if elegida else None,
         "currency": settings.BASE_CURRENCY,
-        "store_count": len({o.store_id for o in ofertas}),
+        "price_checked_at": elegida["checked_at"] if elegida else None,
+        "has_best_price": res["best_offer_id"] is not None,
+        "store_count": len({o["store"]["id"] for o in res["offers"]}),
     }
