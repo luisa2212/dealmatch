@@ -79,8 +79,11 @@ def test_busqueda_sin_texto_es_400_en_espanol(api):
 
 
 def test_busqueda_parametros_invalidos_son_400(api):
-    for params in ({"q": "x", "ordering": "hack"}, {"q": "x", "page": "abc"}, {"q": "x", "page": "99"}):
-        assert api.get("/api/products/", params).status_code == 400, params
+    for params in ({"q": "x", "ordering": "hack"}, {"q": "x", "page": "abc"}, {"q": "x", "page": "99"},
+                   {"q": "x", "page_size": "-"}, {"q": "x", "category": "abc"}):
+        r = api.get("/api/products/", params)
+        assert r.status_code == 400, params
+        sin_detalles_tecnicos(r)
 
 
 # ---------- Categorías ----------
@@ -260,6 +263,7 @@ def test_T_API_015_anonimo_no_puede_escribir(api):
         for metodo in ("post", "put", "patch", "delete"):
             r = getattr(api, metodo)(ruta, {}, content_type="application/json")
             assert r.status_code in (401, 403, 405), (metodo, ruta, r.status_code)
+            assert "no permit" in sin_detalles_tecnicos(r)["detail"].lower()
     assert api.get(f"/api/products/{p1.pk}/").status_code == 200   # nada cambió
 
 
