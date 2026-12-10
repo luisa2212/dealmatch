@@ -82,3 +82,6 @@ docker compose up --build     # o: docker-compose up --build   ·  también: npm
 | `config.settings.prod` | Producción | PostgreSQL | Redis — `DEBUG` siempre `False`; faltar un secreto impide arrancar |
 
 Flujo de trabajo: ver [CONTRIBUTING.md](CONTRIBUTING.md) — rama → commits → Pull Request.
+
+## API pública
+Contrato de la API de solo lectura en [`docs/api/API_PUBLICA.md`](docs/api/API_PUBLICA.md).

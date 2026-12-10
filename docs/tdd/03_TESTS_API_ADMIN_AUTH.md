@@ -18,7 +18,7 @@
 | T-API-007 | C | RF-08, RN-3 | **Dado** el fixture P1, **cuando** se pide detalle, **entonces** exactamente una oferta tiene `mejor_precio=true` (Tienda B) y no aparecen ofertas pendientes/rechazadas. |
 | T-API-008 | C | RN-5 | **Entonces** ninguna respuesta de precio carece de fecha de consulta; ningún campo ni texto de la API afirma "tiempo real". |
 | T-API-009 | C | RF-11 | **Cuando** se pide historial del producto, **entonces** registros con fecha, valor, moneda y oferta/tienda de origen, ordenados por fecha. |
-| T-API-010 | C | UI §5 | **Cuando** se pide un producto desactivado, **entonces** respuesta identificable como "inactivo" (p. ej. 410 o 200 con estado) que el frontend pueda mostrar sin romperse. *Código exacto: decidir y fijar en este test.* |
+| T-API-010 | C | UI §5 | **Cuando** se pide un producto desactivado, **entonces** respuesta identificable como "inactivo" (p. ej. 410 o 200 con estado) que el frontend pueda mostrar sin romperse. **Fijado en iteración 8: 410 con `status: "inactivo"`.** |
 | T-API-011 | C | RF-05 | **Cuando** se pide un producto inexistente, **entonces** 404. |
 | T-API-012 | C | UI §2 | **Cuando** se piden ofertas recientes para inicio, **entonces** solo se incluyen ofertas con fecha de consulta confiable, ordenadas por más reciente. |
 | T-API-013 | C | RNF-02, UI §8 | **Dado** cualquier error 4xx/5xx, **entonces** el cuerpo contiene mensaje en español y no trazas, SQL, rutas ni nombres internos. |
