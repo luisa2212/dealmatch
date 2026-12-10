@@ -1,0 +1,16 @@
+{
+  "name": "dealmatch",
+  "private": true,
+  "description": "DealMatch — comandos del proyecto. Dev sin Docker aquí; Docker Compose en otros entornos.",
+  "scripts": {
+    "dev": "sh scripts/dev.sh",
+    "setup": "sh scripts/dev-setup.sh",
+    "dev:backend": "sh scripts/dev-backend.sh",
+    "dev:frontend": "sh scripts/dev-frontend.sh",
+    "test": "sh scripts/test-backend.sh && sh scripts/test-frontend.sh",
+    "test:backend": "sh scripts/test-backend.sh",
+    "test:frontend": "sh scripts/test-frontend.sh",
+    "docker:up": "docker compose up --build",
+    "docker:down": "docker compose down"
+  }
+}

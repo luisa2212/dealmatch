@@ -55,7 +55,7 @@ def test_local_bd_sqlite_ignorada_por_git(repo_root):
 
 def test_compose_sigue_usando_postgres_y_settings_dev(repo_root):
     """Compose NO usa los settings locales: en contenedores manda PostgreSQL + Redis."""
-    services = yaml.safe_load((repo_root / "compose.yaml").read_text())["services"]
+    services = yaml.safe_load((repo_root / "docker-compose.yml").read_text())["services"]
     for nombre in ["api", "worker", "beat"]:
         env = services[nombre].get("environment", {})
         assert env.get("DJANGO_SETTINGS_MODULE") == "config.settings.dev", nombre
@@ -64,7 +64,7 @@ def test_compose_sigue_usando_postgres_y_settings_dev(repo_root):
 
 def test_compose_espera_bd_y_redis_sanos(repo_root):
     """Para ejecutarlo en otro entorno sin carreras de arranque."""
-    services = yaml.safe_load((repo_root / "compose.yaml").read_text())["services"]
+    services = yaml.safe_load((repo_root / "docker-compose.yml").read_text())["services"]
     assert "healthcheck" in services["db"]
     assert "healthcheck" in services["redis"]
     for nombre in ["api", "worker", "beat"]:
@@ -74,7 +74,7 @@ def test_compose_espera_bd_y_redis_sanos(repo_root):
 
 
 def test_compose_frontend_apunta_al_api_del_compose(repo_root):
-    services = yaml.safe_load((repo_root / "compose.yaml").read_text())["services"]
+    services = yaml.safe_load((repo_root / "docker-compose.yml").read_text())["services"]
     env = services["frontend"].get("environment", {})
     assert env.get("VITE_API_PROXY") == "http://api:8000"
 

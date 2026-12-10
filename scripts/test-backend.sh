@@ -2,4 +2,5 @@
 # Ejecuta la suite de tests del backend.
 set -e
 cd "$(dirname "$0")/../backend"
-python -m pytest "$@"
+PY=.venv/bin/python; [ -x "$PY" ] || PY=python3
+"$PY" -m pytest "$@"
