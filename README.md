@@ -39,36 +39,38 @@ dealmatch/
 
 Vue.js 3 · Vuetify 3 · Python + Django · Django REST Framework · PostgreSQL · Celery + Redis · Scrapy + BeautifulSoup · Playwright · Docker + Docker Compose · Git + GitHub.
 
-## Configuración
+## Un comando por entorno
 
-Copiar `.env.example` a `.env` y completar los valores. `.env` nunca se sube al repositorio.
+| Dónde | Comando | Qué levanta |
+|---|---|---|
+| Aquí (desarrollo, sin Docker) | `npm run dev` | backend Django (:8000, SQLite) + frontend Vite (:5173) |
+| Otro entorno con Docker | `docker compose up --build` (o `docker-compose up --build`) | frontend (:5173) + API (:8000) + PostgreSQL + Redis + worker + beat |
 
-## Entorno de desarrollo (sin Docker) — modo habitual
+## Desarrollo (sin Docker) — modo habitual
 
-Todo el desarrollo se hace en modo dev **sin contenedores**. Requisitos: Python 3.12 y Node 20.
+Requisitos: Python 3.12 y Node 20. Desde la raíz del repositorio:
 
 ```bash
-./scripts/dev-setup.sh        # venv + dependencias + migraciones (SQLite) + npm install
-./scripts/dev-backend.sh      # API Django en :8000   (BACKEND_PORT para cambiarlo)
-./scripts/dev-frontend.sh     # Vite en :5173, /api → backend local (FRONTEND_PORT)
-./scripts/test-backend.sh     # pytest  (settings: config.settings.test)
-./scripts/test-frontend.sh    # Vitest
+npm run dev            # la primera vez prepara el entorno solo (venv, dependencias, migraciones, npm install)
+npm test               # pruebas backend (pytest) + frontend (Vitest)
 ```
 
-En este modo se usa `config.settings.local` (por defecto en `manage.py`): SQLite en `backend/db.sqlite3` (ignorado por git) y Celery en modo *eager* (las tareas corren en el mismo proceso, sin Redis). No hace falta `.env`.
+Otros comandos: `npm run setup`, `npm run dev:backend`, `npm run dev:frontend`, `npm run test:backend`, `npm run test:frontend`.
+Puertos: `BACKEND_PORT` (8000) y `FRONTEND_PORT` (5173). Ctrl+C apaga los dos procesos.
+
+En este modo se usa `config.settings.local`: SQLite en `backend/db.sqlite3` (ignorado por git) y Celery en modo *eager* (sin Redis). No hace falta `.env`.
 
 > Limitación conocida: las pruebas que necesitan PostgreSQL real (p. ej. T-NFR-020) y la de arranque completo (T-ARQ-007) se ejecutan con Docker Compose o en CI, no en este modo.
 
-## Docker Compose (para otro entorno)
-
-`compose.yaml` queda listo para llevar el proyecto a una máquina con Docker. No se usa en el desarrollo diario.
+## Docker Compose (otro entorno)
 
 ```bash
-cp .env.example .env          # completar valores; .env nunca se sube
-docker compose up --build     # db, redis, api (:8000), worker, beat, frontend (:5173)
+docker compose up --build     # o: docker-compose up --build   ·  también: npm run docker:up
 ```
 
-En Compose se usa `config.settings.dev` con PostgreSQL y Redis reales; api, worker y beat esperan a que `db` y `redis` estén sanos.
+- Un solo comando levanta **frontend, backend y base de datos** (más Redis, worker y beat).
+- **No necesita `.env`**: trae valores por defecto **solo para desarrollo**. Para cambiarlos, y siempre en producción, copia `.env.example` a `.env` y complétalo; `.env` nunca se sube.
+- La API aplica las migraciones al arrancar y espera a que PostgreSQL y Redis estén sanos.
 
 ## Settings por entorno
 

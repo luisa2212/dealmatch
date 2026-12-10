@@ -1,0 +1,88 @@
+# DealMatch — Docker Compose para OTRO entorno (aquí, en la Oria Machine, se usa `npm run dev`).
+# Un solo comando levanta frontend, backend y base de datos:
+#     docker compose up --build        (o: docker-compose up --build)
+#   Frontend → http://localhost:5173   API → http://localhost:8000/api/health/
+# No necesita .env: los valores por defecto son SOLO de desarrollo.
+# Para cambiarlos (y siempre en producción) crea .env a partir de .env.example (RNF-08).
+x-backend-env: &backend-env
+  DJANGO_SETTINGS_MODULE: config.settings.dev
+  DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-dev-only-insecure-key-no-usar-en-produccion}
+  DJANGO_DEBUG: ${DJANGO_DEBUG:-true}
+  DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1,api}
+  POSTGRES_DB: ${POSTGRES_DB:-dealmatch}
+  POSTGRES_USER: ${POSTGRES_USER:-dealmatch}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dealmatch-dev}
+  POSTGRES_HOST: db
+  POSTGRES_PORT: "5432"
+  REDIS_URL: redis://redis:6379/0
+  GOOGLE_OAUTH_CLIENT_ID: ${GOOGLE_OAUTH_CLIENT_ID:-}
+  GOOGLE_OAUTH_CLIENT_SECRET: ${GOOGLE_OAUTH_CLIENT_SECRET:-}
+  ADMIN_ALLOWED_EMAILS: ${ADMIN_ALLOWED_EMAILS:-}
+
+x-backend: &backend
+  image: dealmatch-backend:dev
+  build:
+    context: .
+    dockerfile: docker/backend.Dockerfile
+  environment: *backend-env
+  volumes:
+    - ./backend:/app
+  depends_on:
+    db:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-dealmatch}
+      POSTGRES_USER: ${POSTGRES_USER:-dealmatch}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dealmatch-dev}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    <<: *backend
+    command: sh -c "python manage.py migrate --noinput && python manage.py runserver 0.0.0.0:8000"
+    ports:
+      - "8000:8000"
+
+  worker:
+    <<: *backend
+    command: celery -A config worker -l info
+
+  beat:
+    <<: *backend
+    command: celery -A config beat -l info
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/frontend.Dockerfile
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      VITE_API_PROXY: http://api:8000
+    ports:
+      - "5173:5173"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:
