@@ -5,7 +5,7 @@ from decimal import Decimal, InvalidOperation
 from django.core.exceptions import ValidationError
 
 
-def normalize_price(raw) -> Decimal:
+def normalize_price(raw, allow_zero=False) -> Decimal:
     if raw is None or isinstance(raw, bool):
         raise ValidationError("Precio ausente.")
     texto = str(raw).strip()  # str(1299.99) == '1299.99': sin pasar por binario
@@ -23,8 +23,15 @@ def normalize_price(raw) -> Decimal:
         valor = Decimal(texto)
     except InvalidOperation as exc:
         raise ValidationError(f"Precio no numérico: {raw!r}") from exc
-    if valor <= 0:
+    if valor < 0 or (valor == 0 and not allow_zero):
         raise ValidationError("El precio debe ser mayor que cero.")
     if valor.as_tuple().exponent < -2:
         raise ValidationError("Más de 2 decimales: no se redondea en silencio.")
     return valor
+
+
+def normalize_shipping(raw):
+    """Envío: ausente => None (dato desconocido); 0.00 => envío gratis informado (RN-7)."""
+    if raw is None or (isinstance(raw, str) and not raw.strip()):
+        return None
+    return normalize_price(raw, allow_zero=True)

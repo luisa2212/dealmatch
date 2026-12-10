@@ -49,6 +49,7 @@ def _pagina(qs, page, page_size, ordering):
 def _fila(p):
     imagen = p.images.first()
     return {"id": p.pk, "name": p.name, "brand": p.brand.name if p.brand_id else None,
+            "model": p.model or None,
             "category": {"id": p.category_id, "name": p.category.name},
             "image": imagen.url if imagen else None, **card_summary(p)}
 

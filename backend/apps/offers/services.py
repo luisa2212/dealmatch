@@ -9,7 +9,7 @@ from apps.price_history.models import PriceRecord
 from common.text import normalize_attributes
 
 from .models import Offer
-from .prices import normalize_price
+from .prices import normalize_price, normalize_shipping
 
 AVAILABILITY_INPUT = {None: "unknown", "": "unknown", "unknown": "unknown",
                       "in_stock": "in_stock", "out_of_stock": "out_of_stock"}
@@ -39,7 +39,7 @@ def record_observation(*, store, listing_url, title, price, currency, checked_at
         raise ValidationError(f"Disponibilidad desconocida: {availability!r}")
     key = listing_key(listing_url)
     valor = normalize_price(price)
-    envio = normalize_price(shipping_cost) if shipping_cost not in (None, "") else None
+    envio = normalize_shipping(shipping_cost)
     moneda = currency.strip().upper()
 
     offer = Offer.objects.select_for_update().filter(store=store, listing_key=key).first()

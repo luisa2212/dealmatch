@@ -89,6 +89,17 @@ def test_T_OFF_012_envio_claro_se_guarda_separado(A):
     assert o.current_price == D("50.00") and o.shipping_cost == D("10.00")
 
 
+def test_T_OFF_012_envio_gratis_es_cero_no_error(A):
+    o = obs(A, price="50.00", shipping_cost="0.00")
+    assert o.shipping_cost == D("0.00")
+    assert offer_summary(o)["shipping_cost"] == "0.00"
+
+
+def test_T_OFF_012_envio_negativo_se_rechaza(A):
+    with pytest.raises(ValidationError):
+        obs(A, shipping_cost="-5.00")
+
+
 def test_T_OFF_013_incluye_fecha_de_ultima_consulta(A):
     o = obs(A)
     s = offer_summary(o)
