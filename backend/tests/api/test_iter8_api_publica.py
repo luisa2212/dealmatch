@@ -180,12 +180,14 @@ def test_T_API_009_historial_ordenado_con_origen(api):
     r = api.get(f"/api/products/{p1.pk}/history/")
     assert r.status_code == 200
     regs = r.json()["results"]
-    assert len(regs) == PriceRecord.objects.filter(offer__in=[o["A"], o["B"]]).count() == 3
+    # Aprobadas: A (2 registros), B y D (tienda hoy inactiva: su historia real se conserva). C pendiente: fuera.
+    assert len(regs) == PriceRecord.objects.filter(offer__in=[o["A"], o["B"], o["D"]]).count() == 4
+    assert o["C"].pk not in {x["offer_id"] for x in regs}
     fechas = [x["checked_at"] for x in regs]
     assert fechas == sorted(fechas)
     for x in regs:
         assert {"checked_at", "price", "currency", "offer_id", "store"} <= set(x)
-        assert isinstance(x["price"], str) and x["store"]["name"] in {"Tienda A", "Tienda B"}
+        assert isinstance(x["price"], str) and x["store"]["name"] in {"Tienda A", "Tienda B", "Tienda D"}
 
 
 # ---------- Producto inactivo / inexistente ----------
@@ -263,7 +265,7 @@ def test_T_API_015_anonimo_no_puede_escribir(api):
         for metodo in ("post", "put", "patch", "delete"):
             r = getattr(api, metodo)(ruta, {}, content_type="application/json")
             assert r.status_code in (401, 403, 405), (metodo, ruta, r.status_code)
-            assert "no permit" in sin_detalles_tecnicos(r)["detail"].lower()
+            assert "permitid" in sin_detalles_tecnicos(r)["detail"].lower()
     assert api.get(f"/api/products/{p1.pk}/").status_code == 200   # nada cambió
 
 
