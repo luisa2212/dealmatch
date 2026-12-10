@@ -1,5 +1,6 @@
 # DealMatch — entorno de desarrollo (SYSTEM_ARCHITECTURE §1, T-ARQ-006/007)
-# Uso: cp .env.example .env  → completar valores →  docker compose up --build
+# NO se usa en la Oria Machine (allí todo corre en dev sin Docker: ver scripts/dev-*.sh).
+# Para otro entorno con Docker: cp .env.example .env → completar valores → docker compose up --build
 x-backend: &backend
   image: dealmatch-backend:dev
   build:
@@ -17,7 +18,7 @@ x-backend: &backend
     db:
       condition: service_healthy
     redis:
-      condition: service_started
+      condition: service_healthy
 
 services:
   db:
@@ -33,6 +34,11 @@ services:
 
   redis:
     image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
 
   api:
     <<: *backend
@@ -55,6 +61,8 @@ services:
     volumes:
       - ./frontend:/app
       - /app/node_modules
+    environment:
+      VITE_API_PROXY: http://api:8000
     ports:
       - "5173:5173"
     depends_on:
