@@ -9,7 +9,7 @@ APPS = ["catalog", "stores", "offers", "comparison", "price_history", "extractio
 
 def test_T_ARQ_001_repo_unico_con_estructura_base(repo_root):
     esperados = ["frontend", "backend", "docs", "docker", "scripts",
-                 ".env.example", ".gitignore", "compose.yaml", "README.md"]
+                 ".env.example", ".gitignore", "docker-compose.yml", "README.md"]
     faltan = [e for e in esperados if not (repo_root / e).exists()]
     assert faltan == [], f"Faltan en la raíz: {faltan}"
 
@@ -28,7 +28,7 @@ def test_T_ARQ_002_modulos_registrados_en_settings(settings, app):
 
 
 def _compose(repo_root):
-    return yaml.safe_load((repo_root / "compose.yaml").read_text())["services"]
+    return yaml.safe_load((repo_root / "docker-compose.yml").read_text())["services"]
 
 
 def test_T_ARQ_006_compose_define_servicios_requeridos(repo_root):
