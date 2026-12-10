@@ -1,0 +1,4 @@
+store,url,title,price,currency,checked_at,availability,shipping,image
+Tienda C,https://tiendac.example/p/1,Teléfono X 128 GB Negro,749.00,USD,2026-11-30T10:00:00+00:00,in_stock,5.00,https://tiendac.example/i/1.jpg
+Tienda C,https://tiendac.example/p/2,Teléfono X 256 GB Negro,,USD,2026-11-30T10:00:00+00:00,,,
+Tienda C,https://tiendac.example/p/3,Teléfono X 512 GB Negro,1299.00,USD,,,,
