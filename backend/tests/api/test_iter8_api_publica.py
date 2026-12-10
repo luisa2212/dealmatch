@@ -298,3 +298,11 @@ def test_T_API_017_coincide_tambien_cuando_se_suma_envio(api):
     t = _tarjeta(api, p)
     assert b["store"]["name"] == "Tienda B"
     assert t["min_price"] == b["price"] == "120.00" and t["has_best_price"] is True
+
+
+def test_T_API_013_404_de_api_es_json_incluso_con_debug(api, settings):
+    """En desarrollo (DEBUG=True) Django mostraría su página HTML de depuración."""
+    settings.DEBUG = True
+    r = api.get("/api/favorites/")
+    assert r.status_code == 404
+    sin_detalles_tecnicos(r)
