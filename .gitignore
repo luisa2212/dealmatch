@@ -1,0 +1,34 @@
+# ===== DealMatch — .gitignore raíz =====
+# Secretos y configuración local (RNF: credenciales fuera del repositorio)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores / IDE
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+logs/
+
+# Docker (datos locales de volúmenes)
+docker/data/
+docker/volumes/
+compose.override.yaml
+docker-compose.override.yml
+
+# Artefactos de entrega / comprimidos
+*.zip
+*.tar.gz

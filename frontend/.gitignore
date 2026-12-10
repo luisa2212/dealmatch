@@ -1,0 +1,21 @@
+# ===== Frontend: Vue 3 + Vuetify 3 =====
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vite/
+.cache/
+
+# Logs de gestores de paquetes
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Pruebas (unitarias y E2E)
+coverage/
+playwright-report/
+test-results/
+blob-report/
+cypress/videos/
+cypress/screenshots/
