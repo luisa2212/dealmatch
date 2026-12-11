@@ -1,0 +1,11 @@
+{
+  "_comentario": "Ejemplo mínimo de plan de captura única (D-01). El plan real es plan_panama.json.",
+  "user_agent": "DealMatchBot/0.1 (+demo academica)",
+  "limits": {"max_products_per_category": 25, "min_stores_per_product": 2},
+  "products": [{"ref": "ejemplo-1", "name": "Producto de ejemplo", "category": "Supermercado"}],
+  "sources": [
+    {"id": "ejemplo-web", "type": "web", "extractor": "jsonld",
+     "store": {"name": "Tienda de ejemplo", "base_url": "https://tienda.example", "request_delay_seconds": 2},
+     "items": [{"url": "https://tienda.example/p/1", "product": "ejemplo-1"}]}
+  ]
+}

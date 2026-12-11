@@ -26,7 +26,8 @@ def listing_key(url: str) -> str:
 
 @transaction.atomic
 def record_observation(*, store, listing_url, title, price, currency, checked_at,
-                       availability=None, shipping_cost=None, listing_attributes=None) -> Offer:
+                       availability=None, shipping_cost=None, listing_attributes=None,
+                       source=None) -> Offer:
     if store is None:
         raise ValidationError("Un precio sin tienda no se acepta (RN-2).")
     if not listing_url:
@@ -54,6 +55,8 @@ def record_observation(*, store, listing_url, title, price, currency, checked_at
     offer.availability = AVAILABILITY_INPUT[availability]
     offer.listing_attributes = normalize_attributes(listing_attributes)
     offer.listing_removed = False
+    if source:
+        offer.source = source
     if offer.last_checked_at is None or checked_at >= offer.last_checked_at:
         offer.last_checked_at = checked_at
     offer.save()

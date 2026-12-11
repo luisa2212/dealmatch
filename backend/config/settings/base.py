@@ -1,7 +1,7 @@
 """Configuración común a todos los entornos (SYSTEM_ARCHITECTURE §2)."""
 from pathlib import Path
 
-from config.env import env, env_list
+from config.env import env, env_bool, env_list
 
 BASE_DIR = Path(__file__).resolve().parents[2]
 
@@ -82,3 +82,11 @@ MATCH_AUTO_APPROVE = True                # Propuesta: equivalentes exactos se ap
 SEARCH_PAGE_SIZE = 20                    # Propuesta (T-SRC-010).
 SEARCH_MAX_PAGE_SIZE = 50
 RECENT_OFFERS_LIMIT = 12                 # Propuesta (UI §2, T-API-012).
+
+# --- Extracción (Fase 3). D-01 = CAPTURA ÚNICA para la demo: nada se programa por defecto. ---
+# El código de tareas programadas existe (apps/extraction/tasks.py) pero solo se registra en
+# Celery beat si se activa explícitamente. worker/beat van en el perfil opcional "programado".
+EXTRACTION_SCHEDULE_ENABLED = env_bool("EXTRACTION_SCHEDULE_ENABLED", False)
+EXTRACTION_SCHEDULE_HOURS = int(env("EXTRACTION_SCHEDULE_HOURS", "24") or 24)  # D-01: solo si se activa
+EXTRACTION_USER_AGENT = env("EXTRACTION_USER_AGENT", "DealMatchBot/0.1 (+demo academica)")
+CAPTURE_SNAPSHOT_PATH = BASE_DIR / "capture" / "snapshot.json"
