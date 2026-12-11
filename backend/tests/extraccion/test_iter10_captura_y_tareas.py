@@ -170,9 +170,7 @@ def test_exportar_y_cargar_instantanea_reproduce_los_datos(tmp_path):
             "price_history.pricerecord"} <= modelos
     assert not any(m.startswith(("auth.", "sessions.", "admin.")) for m in modelos)
 
-    Offer.objects.all().delete() if False else None
-    from django.core.management import call_command as cc
-    cc("flush", "--noinput")
+    call_command("flush", "--noinput")
     call_command("cargar_captura", input=str(destino))
     call_command("cargar_captura", input=str(destino))  # idempotente
     assert Offer.objects.count() == 1 and PriceRecord.objects.count() == 1
