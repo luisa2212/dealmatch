@@ -1,0 +1,7 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<h1>Reasignar coincidencia</h1>
+<p><strong>Listado:</strong> {{ match.offer.title }} ({{ match.offer.store }})<br>
+<strong>Producto actual:</strong> {{ match.product }}</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<input type="submit" value="Reasignar"></form>
+{% endblock %}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acceso administrativo · DealMatch</title>
+  <style>
+    body{margin:0;font-family:"Source Sans 3",system-ui,sans-serif;background:#F1ECE4;color:#2E221C}
+    main{max-width:420px;margin:12vh auto;padding:32px;background:#fff;border:1px solid #D8CFC2;border-radius:12px}
+    h1{font-family:Literata,Georgia,serif;font-size:1.6rem;margin:0 0 8px}
+    p{color:#6F5444;line-height:1.5}
+    .denegado{background:#FBEAE6;border:1px solid #B3412E;color:#7A2618;padding:12px;border-radius:8px}
+    .dev{margin-top:24px;padding-top:16px;border-top:1px dashed #D8CFC2}
+    label{display:block;font-weight:600;margin-bottom:6px}
+    input{width:100%;box-sizing:border-box;padding:10px;border:1px solid #6F5444;border-radius:8px;font-size:1rem}
+    button{margin-top:12px;padding:10px 16px;border:0;border-radius:8px;background:#24694A;color:#fff;font-size:1rem;cursor:pointer}
+  </style>
+</head>
+<body>
+<main>
+  <h1>DealMatch · Administración</h1>
+  {% if denegado %}
+    <p class="denegado" role="alert"><strong>Acceso denegado.</strong> Esta cuenta no está autorizada para administrar DealMatch.</p>
+  {% endif %}
+  <p>Inicia sesión con tu cuenta de Google. Solo entran los correos autorizados.</p>
+  {% if client_id %}
+    <script src="https://accounts.google.com/gsi/client" async></script>
+    <div id="g_id_onload" data-client_id="{{ client_id }}" data-ux_mode="redirect"
+         data-login_uri="{{ request.scheme }}://{{ request.get_host }}/admin/google/{% if siguiente %}?next={{ siguiente|urlencode }}{% endif %}"></div>
+    <div class="g_id_signin" data-type="standard" data-text="signin_with" data-locale="es"
+         aria-label="Iniciar sesión con Google"></div>
+  {% elif not desarrollo %}
+    <p>Iniciar sesión con Google no está configurado: falta <code>GOOGLE_OAUTH_CLIENT_ID</code>.</p>
+  {% endif %}
+  {% if desarrollo %}
+    <form class="dev" method="post" action="/admin/google/{% if siguiente %}?next={{ siguiente|urlencode }}{% endif %}">
+      <label for="credential">Correo (solo desarrollo, sin Google)</label>
+      <input id="credential" name="credential" type="email" autocomplete="email" required>
+      <button type="submit">Entrar</button>
+    </form>
+  {% endif %}
+</main>
+</body>
+</html>

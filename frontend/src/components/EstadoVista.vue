@@ -10,7 +10,7 @@
     <RouterLink v-else to="/" class="btn btn-secundario">Volver al inicio</RouterLink>
   </div>
   <div v-else-if="vacio" class="estado-vacio">
-    <Mascota class="mascota-vacio" />
+    <Mascota mono class="mascota-vacio" />
     <slot name="vacio" />
   </div>
   <slot v-else />

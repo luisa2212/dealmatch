@@ -3,9 +3,11 @@
     <a href="#contenido" class="saltar">Saltar al contenido</a>
     <header class="encabezado">
       <div class="contenedor encabezado-fila">
-        <RouterLink to="/" class="logo" aria-label="DealMatch">
-          <Mascota class="logo-topo" />
-          <span aria-hidden="true">DealMatch</span>
+        <RouterLink to="/" class="logo">
+          <picture>
+            <source media="(max-width: 600px)" srcset="/marca/logo-compacto.svg" />
+            <img class="logo-horizontal" src="/marca/logo-horizontal.svg" alt="DealMatch" />
+          </picture>
         </RouterLink>
         <Buscador v-if="route.name !== 'inicio'" compacto class="encabezado-buscador" />
         <nav class="nav" :class="{ abierto: menu }" aria-label="Principal">
@@ -35,7 +37,6 @@
 import { ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import Buscador from '@/components/Buscador.vue'
-import Mascota from '@/components/Mascota.vue'
 import { useFavoritos } from '@/stores/favoritos'
 
 const route = useRoute()

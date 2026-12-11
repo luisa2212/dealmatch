@@ -99,3 +99,8 @@ Flujo de trabajo: ver [CONTRIBUTING.md](CONTRIBUTING.md) — rama → commits �
 
 ## API pública
 Contrato de la API de solo lectura en [`docs/api/API_PUBLICA.md`](docs/api/API_PUBLICA.md).
+
+## Pruebas de punta a punta y panel administrativo
+
+- `npm run test:e2e` — los 7 flujos de USER_FLOWS (13 pruebas) en escritorio y móvil con Playwright. Usa datos ficticios en una base aparte; no toca la demo ni sale a internet.
+- Panel: `http://localhost:8000/admin/`. Solo entran los correos de `ADMIN_ALLOWED_EMAILS` iniciando sesión con Google (`GOOGLE_OAUTH_CLIENT_ID`). En desarrollo sin credenciales de Google se entra escribiendo el correo `admin@dealmatch.local`. No hay contraseñas ni borrado físico: solo desactivar.
