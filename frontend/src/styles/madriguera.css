@@ -163,7 +163,7 @@ img { max-width: 100%; }
   .hero-mascota { width: 96px; height: 96px; }
   .buscador:not(.compacto) { flex-direction: column; }
   .buscador:not(.compacto) .btn { width: 100%; }
-  .encabezado-fila { flex-wrap: wrap; padding: 8px 0; }
+  .encabezado-fila { flex-wrap: wrap; padding: 8px 16px; }
   .encabezado-buscador { order: 3; flex-basis: 100%; max-width: none; }
   .btn-menu { display: inline-flex; align-items: center; justify-content: center; }
   .nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--papel); flex-direction: column; gap: 0; padding: 8px 16px; border-bottom: 1.5px solid var(--borde); }
