@@ -43,14 +43,14 @@ describe('Comparativa', () => {
   it('T-DS-012 la oferta que no es la mejor dice cuánto más cuesta (solo si es comparable)', async () => {
     mockApi(base()); const { w } = await montarEn('/producto/63')
     const ofertas = w.findAll('[data-testid="oferta"]')
-    expect(ofertas[0].text()).not.toMatch(/más que el mejor precio/)
-    expect(ofertas[1].text()).toContain('$0.02 más que el mejor precio')
+    expect(ofertas[0].text()).not.toMatch(/por encima de la oferta más baja/)
+    expect(ofertas[1].text()).toContain('$0.02 por encima de la oferta más baja')
   })
   it('T-DS-012 sin diferencia si la oferta no es comparable', async () => {
     const d = detalle()
     d.comparison.offers[1] = { ...d.comparison.offers[1], comparable: false, currency: 'EUR' }
     mockApi(base({ '/api/products/63/': ok(d) })); const { w } = await montarEn('/producto/63')
-    expect(w.text()).not.toMatch(/más que el mejor precio/)
+    expect(w.text()).not.toMatch(/por encima de la oferta más baja/)
   })
   it('T-DS-013 el nombre del producto encabeza la página, antes de imagen y ofertas', async () => {
     mockApi(base()); const { w } = await montarEn('/producto/63')

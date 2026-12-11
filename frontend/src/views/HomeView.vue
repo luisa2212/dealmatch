@@ -1,37 +1,43 @@
-<!-- Inicio (UI §2, DESIGN.md §8.1). -->
+<!-- Inicio (UI §2, DESIGN.md §8.1 y §16). -->
 <template>
   <div class="inicio">
-    <section class="hero">
+    <section class="hero" aria-labelledby="hero-titulo">
       <div class="hero-texto">
-        <h1 class="t-display">Compara precios de tiendas en Panamá</h1>
+        <h1 id="hero-titulo" class="t-display">¿Dónde está más barato?</h1>
+        <p class="hero-bajada">Busca un producto y compara lo que cobran las tiendas de Panamá, con la fecha de cada precio.</p>
         <Buscador />
       </div>
-      <Mascota class="hero-mascota" />
+      <div class="hero-madriguera" aria-hidden="true">
+        <Mascota class="hero-mascota" />
+      </div>
     </section>
-    <div class="linea-tierra" aria-hidden="true" />
 
     <section id="categorias" aria-labelledby="cat-titulo" class="bloque">
       <h2 id="cat-titulo" class="t-h2">Explora por categoría</h2>
       <EstadoVista :cargando="cats.cargando.value" :error="cats.error.value" :esqueletos="0" @reintentar="cats.cargar()">
-        <ul class="chips">
-          <li v-for="c in cats.datos.value?.results ?? []" :key="c.id"><RouterLink :to="`/categoria/${c.id}`" class="chip">{{ c.name }}</RouterLink></li>
-        </ul>
+        <nav aria-label="Categorías">
+          <ul class="tuneles">
+            <li v-for="c in cats.datos.value?.results ?? []" :key="c.id">
+              <RouterLink :to="`/categoria/${c.id}`" class="tunel">{{ c.name }}</RouterLink>
+            </li>
+          </ul>
+        </nav>
       </EstadoVista>
     </section>
 
     <section v-if="recientesConFecha.length" aria-labelledby="rec-titulo" class="bloque">
       <h2 id="rec-titulo" class="t-h2">Ofertas recientes</h2>
-      <p class="t-meta">Los precios capturados más recientemente, con su fecha de consulta.</p>
-      <ul class="rejilla recientes">
-        <li v-for="o in recientesConFecha" :key="o.id" class="reciente">
-          <RouterLink :to="`/producto/${o.product.id}`" class="reciente-enlace">
-            <span class="t-h3 dos-lineas">{{ o.product.name }}</span>
-            <span class="t-precio">{{ formatPrecio(o.price, o.currency) }}</span>
-            <span class="t-meta">{{ o.store.name }}</span>
-            <span class="t-meta">{{ formatConsultado(o.checked_at) }}</span>
+      <p class="t-meta">Los últimos precios que capturamos, cada uno con su fecha de consulta.</p>
+      <ol class="libreta">
+        <li v-for="o in recientesConFecha" :key="o.id">
+          <RouterLink :to="`/producto/${o.product.id}`" class="libreta-fila">
+            <span class="libreta-producto">{{ o.product.name }}</span>
+            <span class="libreta-guia" aria-hidden="true" />
+            <span class="libreta-precio">{{ formatPrecio(o.price, o.currency) }}</span>
+            <span class="libreta-meta"><span class="libreta-tienda">{{ o.store.name }}</span>{{ formatConsultado(o.checked_at) }}</span>
           </RouterLink>
         </li>
-      </ul>
+      </ol>
     </section>
   </div>
 </template>

@@ -12,12 +12,14 @@
         </li>
         <li v-if="ocultas > 0" class="t-meta">y {{ ocultas }} más en la tabla</li>
       </ul>
-      <svg class="grafico" data-testid="grafico-historial" :viewBox="`0 0 ${W} ${H}`" role="img" :aria-label="descripcion">
-        <line :x1="M" :x2="W - M" :y1="H - M" :y2="H - M" class="eje" />
-        <text :x="M" :y="H - 6" class="eje-texto">{{ fechaMin }}</text>
-        <text :x="W - M" :y="H - 6" class="eje-texto" text-anchor="end">{{ fechaMax }}</text>
-        <text :x="4" :y="M + 4" class="eje-texto">{{ precioMax }}</text>
-        <text :x="4" :y="H - M" class="eje-texto">{{ precioMin }}</text>
+      <svg class="grafico" data-testid="grafico-historial" :viewBox="`0 0 ${W} ${H}`" role="img" :aria-label="descripcion"
+           :data-margen-izq="MI">
+        <line :x1="MI" :x2="W - M" :y1="M" :y2="M" class="rejilla-linea" />
+        <line :x1="MI" :x2="W - M" :y1="H - M" :y2="H - M" class="eje" />
+        <text :x="MI" :y="H - 10" class="eje-texto">{{ fechaMin }}</text>
+        <text :x="W - M" :y="H - 10" class="eje-texto" text-anchor="end">{{ fechaMax }}</text>
+        <text :x="MI - 10" :y="M + 4" class="eje-texto eje-precio" text-anchor="end">{{ precioMax }}</text>
+        <text v-if="pMax !== pMin" :x="MI - 10" :y="H - M + 4" class="eje-texto eje-precio" text-anchor="end">{{ precioMin }}</text>
         <g v-for="(s, i) in visibles" :key="s.tienda">
           <path v-for="(tr, j) in s.tramos" :key="j" data-serie :d="escalon(tr)" fill="none"
                 :stroke="color(i)" stroke-width="2" :stroke-dasharray="i >= 4 ? '5 4' : null" />
@@ -51,7 +53,7 @@ import { series } from '@/services/historial'
 import { formatPrecio, formatConsultado, formatFechaCorta } from '@/services/formato'
 
 const props = defineProps({ registros: { type: Array, default: () => [] }, abierto: Boolean })
-const W = 640, H = 240, M = 36
+const W = 720, H = 260, M = 32, MI = 80 // MI: margen izquierdo para las etiquetas de precio
 const MAX_SERIES = 8 // propuesta: más series no se distinguen; todas siguen en la tabla
 const COLORES = ['#24694A', '#1E5785', '#7A5410', '#6F5444', '#2E221C'] // DESIGN.md §3.4
 const FORMAS = [
@@ -70,8 +72,8 @@ const tMin = computed(() => Math.min(...puntos.value.map((p) => p.t)))
 const tMax = computed(() => Math.max(...puntos.value.map((p) => p.t)))
 const pMin = computed(() => Math.min(...puntos.value.map((p) => p.precio)))
 const pMax = computed(() => Math.max(...puntos.value.map((p) => p.precio)))
-const x = (t) => (tMax.value === tMin.value ? W / 2 : M + ((t - tMin.value) / (tMax.value - tMin.value)) * (W - 2 * M))
-const y = (p) => (pMax.value === pMin.value ? H / 2 : H - M - ((p - pMin.value) / (pMax.value - pMin.value)) * (H - 2 * M))
+const x = (t) => (tMax.value === tMin.value ? (MI + W - M) / 2 : MI + 12 + ((t - tMin.value) / (tMax.value - tMin.value)) * (W - MI - M - 24))
+const y = (p) => (pMax.value === pMin.value ? M : H - M - ((p - pMin.value) / (pMax.value - pMin.value)) * (H - 2 * M))
 const escalon = (tr) => tr.reduce((d, p, i) => (i === 0 ? `M${x(p.t)},${y(p.precio)}` : `${d} H${x(p.t)} V${y(p.precio)}`), '')
 const moneda = computed(() => props.registros[0]?.currency ?? 'USD')
 const fechaMin = computed(() => formatFechaCorta(new Date(tMin.value).toISOString()))
