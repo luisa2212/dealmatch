@@ -2,6 +2,7 @@
 <template>
   <div v-if="cargando" class="estado-cargando" aria-busy="true" aria-live="polite">
     <span class="solo-lectores">Cargando</span>
+    <div class="estado-buscando"><Mascota estado="buscando" class="mascota-vacio" /><p class="t-meta">Buscando precios…</p></div>
     <div class="rejilla"><div v-for="n in esqueletos" :key="n" class="esqueleto" /></div>
   </div>
   <div v-else-if="error" class="estado-error" role="alert">
@@ -10,7 +11,7 @@
     <RouterLink v-else to="/" class="btn btn-secundario">Volver al inicio</RouterLink>
   </div>
   <div v-else-if="vacio" class="estado-vacio">
-    <Mascota mono class="mascota-vacio" />
+    <Mascota estado="confundido" class="mascota-vacio" />
     <slot name="vacio" />
   </div>
   <slot v-else />

@@ -19,7 +19,7 @@ const ENTREGABLES = {
   'logo-compacto.svg': 'Versión compacta',
   'favicon.svg': 'Icono / favicón',
 }
-const PALETA = ['#2E221C', '#6F5444', '#B07D22', '#D9A79A', '#FFFFFF', '#F1ECE4', 'NONE', 'CURRENTCOLOR']
+const PALETA = ['#2E221C', '#6F5444', '#B07D22', '#D9A79A', '#FFFFFF', '#F1ECE4', '#F8F7F4', 'NONE', 'CURRENTCOLOR']
 
 function colores(svg) {
   return [...svg.matchAll(/(?:fill|stroke)="([^"]+)"/g)].map((m) => m[1].toUpperCase())

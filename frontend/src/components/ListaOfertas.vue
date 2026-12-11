@@ -5,7 +5,7 @@
     <p class="t-meta">{{ subtitulo }}</p>
     <ol class="lista-ofertas">
       <li v-for="o in comparacion.offers" :key="o.id" class="oferta" :class="{ mejor: o.is_best_price }" data-testid="oferta">
-        <p v-if="o.is_best_price" class="oferta-mejor"><LenteMejorPrecio dibujar etiqueta="" aria-hidden="true" /> Mejor precio</p>
+        <p v-if="o.is_best_price" class="oferta-mejor"><PastillaAhorro /></p>
         <div class="oferta-fila">
           <span class="oferta-tienda">
             <img v-if="o.store.logo_url" :src="o.store.logo_url" alt="" width="24" height="24" />{{ o.store.name }}
@@ -37,7 +37,7 @@
 
 <script setup>
 import { computed } from 'vue'
-import LenteMejorPrecio from './LenteMejorPrecio.vue'
+import PastillaAhorro from './PastillaAhorro.vue'
 import { formatPrecio, formatConsultado, textoDisponibilidad, contarTiendas } from '@/services/formato'
 
 const props = defineProps({ comparacion: { type: Object, required: true } })

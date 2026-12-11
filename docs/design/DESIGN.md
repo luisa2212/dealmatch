@@ -571,3 +571,13 @@ Revisión hecha con la skill de diseño de Anthropic sobre la demo real de Panam
 | En móvil el buscador del encabezado tocaba los bordes | Relleno lateral de 16 px en el encabezado |
 
 Ritmo: escala 8 px; superficies Papel sobre Tierra con borde de 1 px Tinta al 12 %; sombras eliminadas salvo el foco.
+
+## Revisión v3 — Sistema "Editorial Bento" (fase 7)
+Fuente: `docs/design/SISTEMA_EDITORIAL_BENTO.md` (especificación entregada por el usuario el 2026-12-11), aplicada con la skill de diseño.
+- Sustituye la paleta Madriguera por los tokens del sistema (fondo #F8F7F4, superficie #FFFFFF, texto #161917, primario #146C43). Contraste AA verificado.
+- Tipografía: Newsreader (titulares) + Plus Jakarta Sans (interfaz y precios), alojadas en el proyecto.
+- Inicio: titular editorial + buscador + sugerencias; mascota en círculo con animación suave (se desactiva con `prefers-reduced-motion`).
+- Categorías en bento de 6 columnas: 2 bloques grandes y 3 normales, cada uno con productos y precios comparados (datos del backend: `product_count`, `offer_count`).
+- Ofertas recientes con miniatura y pastilla "Mejor precio" SOLO cuando el backend la marca (`is_best_price`).
+- Reglas intactas: la interfaz nunca decide el Mejor precio; fechas visibles; no se inventan puntos de historial.
+- Pruebas: T-EB-101…104 (backend) y suite `frontend/tests/unit/fase7`.
