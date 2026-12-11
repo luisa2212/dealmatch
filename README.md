@@ -68,9 +68,23 @@ En este modo se usa `config.settings.local`: SQLite en `backend/db.sqlite3` (ign
 docker compose up --build     # o: docker-compose up --build   ·  también: npm run docker:up
 ```
 
-- Un solo comando levanta **frontend, backend y base de datos** (más Redis, worker y beat).
+- Un solo comando levanta **frontend, backend y base de datos** (más Redis). Worker y beat **no arrancan** (D-01, captura única): solo con `docker compose --profile programado up`.
+- La API **carga los datos de la demo** (`backend/capture/snapshot.json`) al arrancar; cargarlos dos veces no duplica nada.
 - **No necesita `.env`**: trae valores por defecto **solo para desarrollo**. Para cambiarlos, y siempre en producción, copia `.env.example` a `.env` y complétalo; `.env` nunca se sube.
 - La API aplica las migraciones al arrancar y espera a que PostgreSQL y Redis estén sanos.
+
+## Datos de la demo (captura única)
+
+Los datos reales ya están en el repositorio, en `backend/capture/snapshot.json`, y se cargan solos con `npm run dev` (primera vez) y con `docker compose up`. No hace falta red.
+
+| Comando | Qué hace |
+|---|---|
+| `npm run datos:cargar` | Carga la captura en la BD local (idempotente) |
+| `npm run datos:reiniciar` | Borra la BD local, migra y carga la captura |
+| `npm run docker:datos` | Carga la captura dentro del contenedor `api` |
+| `npm run datos:capturar` | **Usa la red**: vuelve a capturar de las fuentes y regenera la captura |
+
+Fuentes y licencias: ver [`backend/capture/FUENTES.md`](backend/capture/FUENTES.md).
 
 ## Settings por entorno
 
