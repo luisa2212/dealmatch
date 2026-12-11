@@ -10,6 +10,8 @@ cd "$ROOT/backend"
 # PIP_USER=0: algunas máquinas fuerzan instalaciones --user, que no aplican dentro de un venv.
 PIP_USER=0 .venv/bin/pip install -q -r requirements/dev.txt
 DJANGO_SETTINGS_MODULE=config.settings.local .venv/bin/python manage.py migrate --noinput
+# Datos de la demo (captura única versionada en backend/capture/snapshot.json).
+DJANGO_SETTINGS_MODULE=config.settings.local .venv/bin/python manage.py cargar_captura
 
 cd "$ROOT/frontend"
 npm install --no-audit --no-fund

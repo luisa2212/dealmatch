@@ -15,6 +15,7 @@ x-backend-env: &backend-env
   POSTGRES_HOST: db
   POSTGRES_PORT: "5432"
   REDIS_URL: redis://redis:6379/0
+  EXTRACTION_SCHEDULE_ENABLED: ${EXTRACTION_SCHEDULE_ENABLED:-false}
   GOOGLE_OAUTH_CLIENT_ID: ${GOOGLE_OAUTH_CLIENT_ID:-}
   GOOGLE_OAUTH_CLIENT_SECRET: ${GOOGLE_OAUTH_CLIENT_SECRET:-}
   ADMIN_ALLOWED_EMAILS: ${ADMIN_ALLOWED_EMAILS:-}
@@ -58,16 +59,21 @@ services:
 
   api:
     <<: *backend
-    command: sh -c "python manage.py migrate --noinput && python manage.py runserver 0.0.0.0:8000"
+    command: sh -c "python manage.py migrate --noinput && python manage.py cargar_captura && python manage.py runserver 0.0.0.0:8000"
     ports:
       - "8000:8000"
 
+  # D-01 = captura única para la demo: worker y beat NO arrancan con `docker compose up`.
+  # Solo si se quiere actualizar precios: docker compose --profile programado up
+  # (y EXTRACTION_SCHEDULE_ENABLED=true; sin eso beat no registra ninguna tarea).
   worker:
     <<: *backend
+    profiles: ["programado"]
     command: celery -A config worker -l info
 
   beat:
     <<: *backend
+    profiles: ["programado"]
     command: celery -A config beat -l info
 
   frontend:

@@ -26,6 +26,9 @@ class Offer(models.Model):
     availability = models.CharField(max_length=20, choices=Availability.choices, default=Availability.UNKNOWN)
     last_checked_at = models.DateTimeField(null=True)
     listing_removed = models.BooleanField(default=False)
+    # Origen de la captura (D-01): scraping de la página de la tienda o dataset público.
+    source = models.CharField(max_length=20, choices=[("scraping", "Scraping"), ("dataset", "Dataset público")],
+                              default="scraping")
     created_at = models.DateTimeField(auto_now_add=True)
 
     objects = OfferQuerySet.as_manager()

@@ -1,0 +1,1982 @@
+{
+ "_comentario": "Plan de CAPTURA ÚNICA de la demo (D-01). Coincidencias revisadas: cada item apunta a su producto por 'product'. Regenerar datos: python manage.py capturar --config capture/plan_panama.json && python manage.py exportar_captura",
+ "user_agent": "DealMatchBot/0.1 (+demo academica; github.com/luisa2212/dealmatch)",
+ "categories": [
+  "Medicamentos",
+  "Supermercado",
+  "Maquillaje",
+  "Electrónicos",
+  "Hogar"
+ ],
+ "exclusive_categories": true,
+ "limits": {
+  "max_products_per_category": 25,
+  "min_stores_per_product": 2
+ },
+ "products": [
+  {
+   "ref": "med-01",
+   "name": "Pedialyte — Sales de Rehidratación Líquido Frasco 400-500 ml",
+   "category": "Medicamentos",
+   "brand": "Pedialyte"
+  },
+  {
+   "ref": "med-02",
+   "name": "Natrilix — Indapamida 1.5 mg Tabletas de acción prolongada",
+   "category": "Medicamentos",
+   "brand": "Natrilix"
+  },
+  {
+   "ref": "med-03",
+   "name": "Aprovel — Irbesartan 300 mg tabletas",
+   "category": "Medicamentos",
+   "brand": "Aprovel"
+  },
+  {
+   "ref": "med-04",
+   "name": "Cataflan — Diclofenaco 9mg/5mg Suspensión, frasco 120 ml",
+   "category": "Medicamentos",
+   "brand": "Cataflan"
+  },
+  {
+   "ref": "med-05",
+   "name": "Tylenol — Paracetamol 90-100 mg/ml Gotas",
+   "category": "Medicamentos",
+   "brand": "Tylenol"
+  },
+  {
+   "ref": "med-06",
+   "name": "Inderal — Propranolol Clorhidrato 200 mg Tabletas",
+   "category": "Medicamentos",
+   "brand": "Inderal"
+  },
+  {
+   "ref": "med-07",
+   "name": "Doxium — Dobecilato de calcio 500mg tabletas",
+   "category": "Medicamentos",
+   "brand": "Doxium"
+  },
+  {
+   "ref": "med-08",
+   "name": "Provera — Medroxiprogesterona 5mg Tabletas",
+   "category": "Medicamentos",
+   "brand": "Provera"
+  },
+  {
+   "ref": "med-09",
+   "name": "Triacil — Hidroclorotiazida con triamterno 25mg/50mg Tabletas Ranuradas",
+   "category": "Medicamentos",
+   "brand": "Triacil"
+  },
+  {
+   "ref": "med-10",
+   "name": "Coversyl — Perindopril 5 mg Tabletas",
+   "category": "Medicamentos",
+   "brand": "Coversyl"
+  },
+  {
+   "ref": "med-11",
+   "name": "Dramanine — Dimenhidrinato 50 mg Tabletas",
+   "category": "Medicamentos",
+   "brand": "Dramanine"
+  },
+  {
+   "ref": "med-12",
+   "name": "Aero-Om — Simeticona 40 mg Tabletas",
+   "category": "Medicamentos",
+   "brand": "Aero-Om"
+  },
+  {
+   "ref": "med-13",
+   "name": "Vitabex — Complejo B Jarabe",
+   "category": "Medicamentos",
+   "brand": "Vitabex"
+  },
+  {
+   "ref": "med-14",
+   "name": "Microgynon — Etinilestradiol/Levonorgestrel ó Gestodeno 0.02-.03 mg/0.015mg ó 0.075mg Caja",
+   "category": "Medicamentos",
+   "brand": "Microgynon"
+  },
+  {
+   "ref": "med-15",
+   "name": "Flagyl — Metronidazol 500 mg Ôvulo Vaginal",
+   "category": "Medicamentos",
+   "brand": "Flagyl"
+  },
+  {
+   "ref": "med-16",
+   "name": "Tylenol — Paracetamol 500mg Tableta",
+   "category": "Medicamentos",
+   "brand": "Tylenol"
+  },
+  {
+   "ref": "med-17",
+   "name": "Ventolin — Salbutamol 100 mcg x inhalación",
+   "category": "Medicamentos",
+   "brand": "Ventolin"
+  },
+  {
+   "ref": "med-18",
+   "name": "Januvia — Sitagliptina 100 mg Tabletas",
+   "category": "Medicamentos",
+   "brand": "Januvia"
+  },
+  {
+   "ref": "med-19",
+   "name": "Cataflam — Diclofenaco Potásico 50 mg tabletas ó cápsulas",
+   "category": "Medicamentos",
+   "brand": "Cataflam"
+  },
+  {
+   "ref": "med-20",
+   "name": "Fucidin — Fusidato Sódico 2% ungüento",
+   "category": "Medicamentos",
+   "brand": "Fucidin"
+  },
+  {
+   "ref": "med-21",
+   "name": "Electrolistos Apo — Sales de Rehidratación oral (polvo)",
+   "category": "Medicamentos",
+   "brand": "Electrolistos Apo"
+  },
+  {
+   "ref": "med-22",
+   "name": "Corilín — Clorfeniramina Maleato/Acetaminofen 0.50-1mg/100mg solución",
+   "category": "Medicamentos",
+   "brand": "Corilín"
+  },
+  {
+   "ref": "med-23",
+   "name": "Enzypride — Enzimas pancreáticas: pancreatina (lipasa, amilasa y proteasa) 150mg cápsulas con microesferas ácido resistentes",
+   "category": "Medicamentos",
+   "brand": "Enzypride"
+  },
+  {
+   "ref": "med-24",
+   "name": "Zentel — Albendazol 40 mg/ml Suspensión 10 ml",
+   "category": "Medicamentos",
+   "brand": "Zentel"
+  },
+  {
+   "ref": "med-25",
+   "name": "Norvasc — Amlodipina 5 mg Tableta",
+   "category": "Medicamentos",
+   "brand": "Norvasc"
+  },
+  {
+   "ref": "sup-01",
+   "name": "Pulpa Negra (1 Kilogramos)",
+   "category": "Supermercado"
+  },
+  {
+   "ref": "sup-02",
+   "name": "Pollo Entero s/plumas (1 Kilogramos)",
+   "category": "Supermercado"
+  },
+  {
+   "ref": "sup-03",
+   "name": "Sardina en Salsa de Tomate sin Picante (155 Gramos)",
+   "category": "Supermercado"
+  },
+  {
+   "ref": "sup-04",
+   "name": "Codito (454 Gramos)",
+   "category": "Supermercado"
+  },
+  {
+   "ref": "sup-05",
+   "name": "Crema de Maíz (300 Gramos)",
+   "category": "Supermercado"
+  },
+  {
+   "ref": "sup-06",
+   "name": "Hojuelas de Maíz (corn flakes) cajeta (300 Gramos)",
+   "category": "Supermercado"
+  },
+  {
+   "ref": "sup-07",
+   "name": "Macarrones (espaguetti) Cal 3- 5 (454 Gramos)",
+   "category": "Supermercado"
+  },
+  {
+   "ref": "sup-08",
+   "name": "Tortilla de Maíz (10 Unidades)",
+   "category": "Supermercado"
+  },
+  {
+   "ref": "sup-09",
+   "name": "Cebolla Amarilla (1 Kilogramos)",
+   "category": "Supermercado"
+  },
+  {
+   "ref": "sup-10",
+   "name": "Papa Nacional (1 Kilogramos)",
+   "category": "Supermercado"
+  },
+  {
+   "ref": "sup-11",
+   "name": "Tomate Nacional (Perita ó 3 x 3) (1 Kilogramos)",
+   "category": "Supermercado"
+  },
+  {
+   "ref": "sup-12",
+   "name": "Zanahoria (1 Kilogramos)",
+   "category": "Supermercado"
+  },
+  {
+   "ref": "sup-13",
+   "name": "Porotos Rojos (1 Kilogramos)",
+   "category": "Supermercado"
+  },
+  {
+   "ref": "sup-14",
+   "name": "Leche en Polvo entera instantánea (360 Gramos)",
+   "category": "Supermercado"
+  },
+  {
+   "ref": "sup-15",
+   "name": "Leche Evaporada (167 Gramos)",
+   "category": "Supermercado"
+  },
+  {
+   "ref": "sup-16",
+   "name": "Leche Fresca y Pasteurizada (946 Mililitros)",
+   "category": "Supermercado"
+  },
+  {
+   "ref": "sup-17",
+   "name": "Queso Blanco Prensado Bajo en Sal (1 Kilogramos)",
+   "category": "Supermercado"
+  },
+  {
+   "ref": "sup-18",
+   "name": "Huevos Medianos de Gallina (1 Docena)",
+   "category": "Supermercado"
+  },
+  {
+   "ref": "sup-19",
+   "name": "Café Molido Tradicional (425 Gramos)",
+   "category": "Supermercado"
+  },
+  {
+   "ref": "sup-20",
+   "name": "Jugo de Naranja (946 Mililitros)",
+   "category": "Supermercado"
+  },
+  {
+   "ref": "sup-21",
+   "name": "Mayonesa (15 Onzas)",
+   "category": "Supermercado"
+  },
+  {
+   "ref": "sup-22",
+   "name": "Pasta de Tomate (113 Gramos)",
+   "category": "Supermercado"
+  },
+  {
+   "ref": "sup-23",
+   "name": "Sal (1 Kilogramos)",
+   "category": "Supermercado"
+  },
+  {
+   "ref": "sup-24",
+   "name": "Salsa de Tomate (113 Gramos)",
+   "category": "Supermercado"
+  },
+  {
+   "ref": "sup-25",
+   "name": "Soda en envase plástico (1 Litros)",
+   "category": "Supermercado"
+  },
+  {
+   "ref": "ele-01",
+   "name": "Monitor Curvo Samsung Odyssey G5",
+   "category": "Electrónicos",
+   "brand": "Samsung",
+   "model": "LS27CG552ENXZA"
+  },
+  {
+   "ref": "ele-02",
+   "name": "Canon PIXMA TS3610",
+   "category": "Electrónicos",
+   "brand": "Canon",
+   "model": "TS3610"
+  },
+  {
+   "ref": "ele-03",
+   "name": "Televisor LG NANO 4K UHD AI NU850",
+   "category": "Electrónicos",
+   "brand": "LG",
+   "model": "65NU850BPSA"
+  },
+  {
+   "ref": "ele-04",
+   "name": "Canon PIXMA G3170",
+   "category": "Electrónicos",
+   "brand": "Canon",
+   "model": "G3170"
+  },
+  {
+   "ref": "ele-05",
+   "name": "JBL PartyBox 330",
+   "category": "Electrónicos",
+   "brand": "JBL",
+   "model": "JBLPB330BLKAM"
+  },
+  {
+   "ref": "ele-06",
+   "name": "Televisor Hisense QLED 85Q6QV",
+   "category": "Electrónicos",
+   "brand": "Hisense",
+   "model": "85Q6QV"
+  },
+  {
+   "ref": "ele-07",
+   "name": "Televisor Hisense 43Q4SV",
+   "category": "Electrónicos",
+   "brand": "Hisense",
+   "model": "43Q4SV"
+  },
+  {
+   "ref": "ele-08",
+   "name": "JBL Cinema SB595",
+   "category": "Electrónicos",
+   "brand": "JBL",
+   "model": "SB595"
+  },
+  {
+   "ref": "ele-09",
+   "name": "Televisor Hisense 50Q4SV",
+   "category": "Electrónicos",
+   "brand": "Hisense",
+   "model": "50Q4SV"
+  },
+  {
+   "ref": "ele-10",
+   "name": "Sony HT-S40R",
+   "category": "Electrónicos",
+   "brand": "Sony",
+   "model": "HTS40R"
+  },
+  {
+   "ref": "ele-11",
+   "name": "Televisor Samsung Crystal UHD U8000F",
+   "category": "Electrónicos",
+   "brand": "Samsung",
+   "model": "UN50U8000FPXPA"
+  },
+  {
+   "ref": "ele-12",
+   "name": "Dell DC15255",
+   "category": "Electrónicos",
+   "brand": "Dell",
+   "model": "DC15255"
+  },
+  {
+   "ref": "ele-13",
+   "name": "Bocina JBL Party Box 130",
+   "category": "Electrónicos",
+   "brand": "JBL",
+   "model": "JBLPB130BLKAM"
+  },
+  {
+   "ref": "ele-14",
+   "name": "HP 15-FC0250LA",
+   "category": "Electrónicos",
+   "brand": "HP",
+   "model": "FC0250LA"
+  },
+  {
+   "ref": "ele-15",
+   "name": "Televisor TCL QLED 50S5K",
+   "category": "Electrónicos",
+   "brand": "TCL",
+   "model": "50S5K"
+  },
+  {
+   "ref": "ele-16",
+   "name": "Epson EcoTank L3350",
+   "category": "Electrónicos",
+   "brand": "Epson",
+   "model": "L3350"
+  },
+  {
+   "ref": "ele-17",
+   "name": "Televisor TCL 75C6K",
+   "category": "Electrónicos",
+   "brand": "TCL",
+   "model": "75C6K"
+  },
+  {
+   "ref": "ele-18",
+   "name": "Televisor TCL QLED 55P8L",
+   "category": "Electrónicos",
+   "brand": "TCL",
+   "model": "55P8L"
+  },
+  {
+   "ref": "ele-19",
+   "name": "Samsung Galaxy A37 5G",
+   "category": "Electrónicos",
+   "brand": "Samsung",
+   "model": "A376BZAKGTO"
+  },
+  {
+   "ref": "ele-20",
+   "name": "Televisor Hisense 40Q4SV",
+   "category": "Electrónicos",
+   "brand": "Hisense",
+   "model": "40Q4SV"
+  },
+  {
+   "ref": "ele-21",
+   "name": "Televisor Samsung QLED Q7F Vision AI",
+   "category": "Electrónicos",
+   "brand": "Samsung",
+   "model": "QN55Q7FAAPXPA"
+  },
+  {
+   "ref": "ele-22",
+   "name": "HP 14-EP0331LA",
+   "category": "Electrónicos",
+   "brand": "HP",
+   "model": "14EP0331LA"
+  },
+  {
+   "ref": "ele-23",
+   "name": "Cámara Digital Canon EOS R100",
+   "category": "Electrónicos",
+   "brand": "Canon",
+   "model": "6052C012AA"
+  },
+  {
+   "ref": "ele-24",
+   "name": "Powerbank Belkin BPB021fqBK",
+   "category": "Electrónicos",
+   "brand": "Belkin",
+   "model": "BPB021FQBK"
+  },
+  {
+   "ref": "ele-25",
+   "name": "Monitor Curvo Samsung Essential S3",
+   "category": "Electrónicos",
+   "brand": "Samsung",
+   "model": "LS27D366GANXZA"
+  },
+  {
+   "ref": "ele-26",
+   "name": "Televisor Samsung Mini LED M70H Vision AI",
+   "category": "Electrónicos",
+   "brand": "Samsung",
+   "model": "UN55M70HAPXPA"
+  },
+  {
+   "ref": "ele-27",
+   "name": "HP 15-FC0287LA",
+   "category": "Electrónicos",
+   "brand": "HP",
+   "model": "15FC0287LA"
+  },
+  {
+   "ref": "ele-28",
+   "name": "Canon PIXMA G4170",
+   "category": "Electrónicos",
+   "brand": "Canon",
+   "model": "G4170"
+  },
+  {
+   "ref": "ele-29",
+   "name": "Televisor TCL QLED 65P7L",
+   "category": "Electrónicos",
+   "brand": "TCL",
+   "model": "65P7L"
+  },
+  {
+   "ref": "ele-30",
+   "name": "Epson EcoTank L1350",
+   "category": "Electrónicos",
+   "brand": "Epson",
+   "model": "L1350"
+  },
+  {
+   "ref": "ele-31",
+   "name": "Epson EcoTank L4360",
+   "category": "Electrónicos",
+   "brand": "Epson",
+   "model": "L4360"
+  },
+  {
+   "ref": "ele-32",
+   "name": "Televisor LG NANO 4K UHD AI NU850",
+   "category": "Electrónicos",
+   "brand": "LG",
+   "model": "55NU850BPSA"
+  },
+  {
+   "ref": "hog-01",
+   "name": "Cafetera Black & Decker CM0322-0SDLA",
+   "category": "Hogar",
+   "brand": "Black & Decker",
+   "model": "0SDLA"
+  },
+  {
+   "ref": "hog-02",
+   "name": "Aire Acondicionado Hisense ATR122CJ",
+   "category": "Hogar",
+   "brand": "Hisense",
+   "model": "ATR122CJ"
+  },
+  {
+   "ref": "hog-03",
+   "name": "Estufa Whirlpool LWFR5050S",
+   "category": "Hogar",
+   "brand": "Whirlpool",
+   "model": "LWFR5050S"
+  },
+  {
+   "ref": "hog-04",
+   "name": "Aire Acondicionado Panasonic SU24BKV",
+   "category": "Hogar",
+   "brand": "Panasonic",
+   "model": "SU24BKV"
+  },
+  {
+   "ref": "hog-05",
+   "name": "Refrigeradora Hisense RS3P558NMCB",
+   "category": "Hogar",
+   "brand": "Hisense",
+   "model": "RS3P558NMCB"
+  },
+  {
+   "ref": "hog-06",
+   "name": "Lavadora Whirlpool 8MWTW2224MPM",
+   "category": "Hogar",
+   "brand": "Whirlpool",
+   "model": "8MWTW2224MPM"
+  },
+  {
+   "ref": "hog-07",
+   "name": "Freidora de Aire Ninja Foodi DualZone DZ201",
+   "category": "Hogar",
+   "brand": "Ninja",
+   "model": "DZ201LAA"
+  },
+  {
+   "ref": "hog-08",
+   "name": "Cafetera Ninja CE250",
+   "category": "Hogar",
+   "brand": "Ninja",
+   "model": "CE250"
+  },
+  {
+   "ref": "hog-09",
+   "name": "Estufa a Gas Hotline HLGR3001",
+   "category": "Hogar",
+   "brand": "Hotline",
+   "model": "HLGR3001"
+  },
+  {
+   "ref": "hog-10",
+   "name": "Aire Acondicionado Hisense Premium ATR242HB",
+   "category": "Hogar",
+   "brand": "Hisense",
+   "model": "ATR242HB"
+  },
+  {
+   "ref": "hog-11",
+   "name": "Horno Freidora de Aire RCA RCAO125BX",
+   "category": "Hogar",
+   "brand": "RCA",
+   "model": "RCAO125BX"
+  },
+  {
+   "ref": "hog-12",
+   "name": "Licuadora Hamilton Beach Wave~Action 53530",
+   "category": "Hogar",
+   "brand": "Hamilton Beach",
+   "model": "HB53530"
+  },
+  {
+   "ref": "hog-13",
+   "name": "Licuadora Ninja Professional Plus BN701",
+   "category": "Hogar",
+   "brand": "Ninja",
+   "model": "BN701"
+  },
+  {
+   "ref": "hog-14",
+   "name": "Congelador RCA RCSF91DA",
+   "category": "Hogar",
+   "brand": "RCA",
+   "model": "RCSF91DA"
+  },
+  {
+   "ref": "hog-15",
+   "name": "Aire Acondicionado Hisense ATR182CJ",
+   "category": "Hogar",
+   "brand": "Hisense",
+   "model": "ATR182CJ"
+  },
+  {
+   "ref": "hog-16",
+   "name": "Congelador Frigidaire FFH07S3N5AW",
+   "category": "Hogar",
+   "brand": "Frigidaire",
+   "model": "FFH07S3N5AW"
+  },
+  {
+   "ref": "hog-17",
+   "name": "Trapeador a Vapor Shark Steam & Scrub S8201",
+   "category": "Hogar",
+   "brand": "Shark",
+   "model": "S8201"
+  },
+  {
+   "ref": "hog-18",
+   "name": "Parrilla Eléctrica Ninja Sizzle GR101",
+   "category": "Hogar",
+   "brand": "Ninja",
+   "model": "GR101"
+  },
+  {
+   "ref": "hog-19",
+   "name": "Lavadora LG WM23VFXS6",
+   "category": "Hogar",
+   "brand": "LG",
+   "model": "WM23VFXS6"
+  },
+  {
+   "ref": "hog-20",
+   "name": "Estufa Samsung NX24BG45411VAP",
+   "category": "Hogar",
+   "brand": "Samsung",
+   "model": "NX24BG45411VAP"
+  },
+  {
+   "ref": "hog-21",
+   "name": "Lavadora Hisense WT5K1623DT",
+   "category": "Hogar",
+   "brand": "Hisense",
+   "model": "WT5K1623DT"
+  },
+  {
+   "ref": "hog-22",
+   "name": "Máquina de Coser Brother XL2800",
+   "category": "Hogar",
+   "brand": "Brother",
+   "model": "XL2800"
+  },
+  {
+   "ref": "hog-23",
+   "name": "Microondas Samsung MW4000D MG32DG4524AT",
+   "category": "Hogar",
+   "brand": "Samsung",
+   "model": "MG32DG4524ATAP"
+  },
+  {
+   "ref": "hog-24",
+   "name": "Lavadora Hotline HLWM1602",
+   "category": "Hogar",
+   "brand": "Hotline",
+   "model": "HLWM1602"
+  },
+  {
+   "ref": "hog-25",
+   "name": "Estufa a Gas Mabe CEM7641BSIS2",
+   "category": "Hogar",
+   "brand": "Mabe",
+   "model": "CEM7641BSIS2"
+  },
+  {
+   "ref": "hog-26",
+   "name": "Aire Acondicionado Hisense Premium ATR182HB",
+   "category": "Hogar",
+   "brand": "Hisense",
+   "model": "ATR182HB"
+  },
+  {
+   "ref": "hog-27",
+   "name": "Máquina de Helados Ninja CREAMi NC301LAA",
+   "category": "Hogar",
+   "brand": "Ninja",
+   "model": "NC301LAA"
+  },
+  {
+   "ref": "hog-28",
+   "name": "Procesador de Alimentos Hamilton Beach HB70450B",
+   "category": "Hogar",
+   "brand": "Hamilton Beach",
+   "model": "HB70450B"
+  },
+  {
+   "ref": "hog-29",
+   "name": "Refrigeradora Hisense RT3N375NACA",
+   "category": "Hogar",
+   "brand": "Hisense",
+   "model": "RT3N375NACA"
+  },
+  {
+   "ref": "hog-30",
+   "name": "Estufa Whirlpool LWFR3400B",
+   "category": "Hogar",
+   "brand": "Whirlpool",
+   "model": "LWFR3400B"
+  },
+  {
+   "ref": "hog-31",
+   "name": "Horno a Gas Whirlpool WOA120S",
+   "category": "Hogar",
+   "brand": "Whirlpool",
+   "model": "WOA120S"
+  },
+  {
+   "ref": "hog-32",
+   "name": "Refrigeradora Hisense RS190P5ESR",
+   "category": "Hogar",
+   "brand": "Hisense",
+   "model": "RS190P5ESR"
+  },
+  {
+   "ref": "mak-01",
+   "name": "Essence Baby Got Blush 10",
+   "category": "Maquillaje",
+   "brand": "Essence"
+  },
+  {
+   "ref": "mak-02",
+   "name": "Essence Baby Got Bronze Bronzing Stick 20",
+   "category": "Maquillaje",
+   "brand": "Essence"
+  },
+  {
+   "ref": "mak-03",
+   "name": "Essence Extreme Shine Volume Lipgloss 13",
+   "category": "Maquillaje",
+   "brand": "Essence"
+  },
+  {
+   "ref": "mak-04",
+   "name": "Essence Extreme Shine Volume Lipgloss 103",
+   "category": "Maquillaje",
+   "brand": "Essence"
+  },
+  {
+   "ref": "mak-05",
+   "name": "Max Factor False Lash Epic Mascara Black",
+   "category": "Maquillaje",
+   "brand": "Max Factor"
+  },
+  {
+   "ref": "mak-06",
+   "name": "L’Oréal Paris Infallible Full Wear Concealer Pecan",
+   "category": "Maquillaje",
+   "brand": "L’Oréal Paris"
+  },
+  {
+   "ref": "mak-07",
+   "name": "Essence Magic Filter Glow Booster 30",
+   "category": "Maquillaje",
+   "brand": "Essence"
+  },
+  {
+   "ref": "mak-08",
+   "name": "Essence Extreme Shine Volume Lipgloss 101",
+   "category": "Maquillaje",
+   "brand": "Essence"
+  },
+  {
+   "ref": "mak-09",
+   "name": "Essence 8H Matte Comfort Lipliner 08",
+   "category": "Maquillaje",
+   "brand": "Essence"
+  },
+  {
+   "ref": "mak-10",
+   "name": "Essence Gel Nail Colour 68",
+   "category": "Maquillaje",
+   "brand": "Essence"
+  },
+  {
+   "ref": "mak-11",
+   "name": "Essence Eyebrow Designer 04",
+   "category": "Maquillaje",
+   "brand": "Essence"
+  },
+  {
+   "ref": "mak-12",
+   "name": "Essence Baby Got Blush 30",
+   "category": "Maquillaje",
+   "brand": "Essence"
+  },
+  {
+   "ref": "mak-13",
+   "name": "Essence Magic Filter Glow Booster 40",
+   "category": "Maquillaje",
+   "brand": "Essence"
+  },
+  {
+   "ref": "mak-14",
+   "name": "Essence Magic Filter Glow Booster 20",
+   "category": "Maquillaje",
+   "brand": "Essence"
+  },
+  {
+   "ref": "mak-15",
+   "name": "Essence Eyebrow Designer 01",
+   "category": "Maquillaje",
+   "brand": "Essence"
+  },
+  {
+   "ref": "mak-16",
+   "name": "Essence Eyebrow Designer 02",
+   "category": "Maquillaje",
+   "brand": "Essence"
+  },
+  {
+   "ref": "mak-17",
+   "name": "Essence Brighten Up! Banana Powder 20",
+   "category": "Maquillaje",
+   "brand": "Essence"
+  },
+  {
+   "ref": "mak-18",
+   "name": "Essence 8H Matte Comfort Lipliner 01",
+   "category": "Maquillaje",
+   "brand": "Essence"
+  },
+  {
+   "ref": "mak-19",
+   "name": "Essence Baby Got Blush 50",
+   "category": "Maquillaje",
+   "brand": "Essence"
+  },
+  {
+   "ref": "mak-20",
+   "name": "Essence 8H Matte Comfort Lipliner 15",
+   "category": "Maquillaje",
+   "brand": "Essence"
+  },
+  {
+   "ref": "mak-21",
+   "name": "Maybelline Lash Sensational Waterproof Very Black",
+   "category": "Maquillaje",
+   "brand": "Maybelline"
+  },
+  {
+   "ref": "mak-22",
+   "name": "Covergirl TruNaked Eyeshadow Palette Sunsets 830",
+   "category": "Maquillaje",
+   "brand": "Covergirl"
+  },
+  {
+   "ref": "mak-23",
+   "name": "Essence Coverstick 20",
+   "category": "Maquillaje",
+   "brand": "Essence"
+  },
+  {
+   "ref": "mak-24",
+   "name": "Essence Colour It Liquid Eyeliner 03",
+   "category": "Maquillaje",
+   "brand": "Essence"
+  },
+  {
+   "ref": "mak-25",
+   "name": "Absolute New York Iluminador Skin Glow Holo",
+   "category": "Maquillaje",
+   "brand": "Absolute N.Y"
+  },
+  {
+   "ref": "mak-26",
+   "name": "Essence Make Me Brow Eyebrow Gel Mascara 02",
+   "category": "Maquillaje",
+   "brand": "Essence"
+  },
+  {
+   "ref": "mak-27",
+   "name": "Essence Coverstick 30",
+   "category": "Maquillaje",
+   "brand": "Essence"
+  }
+ ],
+ "sources": [
+  {
+   "id": "cabamed",
+   "type": "acodeco_cabamed",
+   "dataset_url": "https://www.datosabiertos.gob.pa/dataset/precios-de-medicamentos-de-cabamed-septiembre-2019",
+   "license": "CC0 (ACODECO, datosabiertos.gob.pa)",
+   "path": "datasets/acodeco_cabamed_2019-09.csv",
+   "stores": [
+    "Farmacia Elysin No. 1 (Veraguas)",
+    "Farmacia Metro (Herrera)",
+    "Farmacia Don Bosco Volcán (Chiriquí)",
+    "Farmacia Rossed (Chiriquí)",
+    "Farmacia Luisín (Veraguas)",
+    "Farmacia Metro (Veraguas)",
+    "Farmacia Romero (Bocas del Toro)",
+    "Farmacia Metro-Rey 4 Altos (Colón)"
+   ],
+   "items": [
+    {
+     "product": "med-01",
+     "principio": "Sales de Rehidratación Líquido Frasco 400-500 ml",
+     "marca": "Pedialyte"
+    },
+    {
+     "product": "med-02",
+     "principio": "Indapamida 1.5 mg Tabletas de acción prolongada",
+     "marca": "Natrilix"
+    },
+    {
+     "product": "med-03",
+     "principio": "Irbesartan 300 mg tabletas",
+     "marca": "Aprovel"
+    },
+    {
+     "product": "med-04",
+     "principio": "Diclofenaco 9mg/5mg Suspensión, frasco 120 ml",
+     "marca": "Cataflan"
+    },
+    {
+     "product": "med-05",
+     "principio": "Paracetamol 90-100 mg/ml Gotas",
+     "marca": "Tylenol"
+    },
+    {
+     "product": "med-06",
+     "principio": "Propranolol Clorhidrato 200 mg Tabletas",
+     "marca": "Inderal"
+    },
+    {
+     "product": "med-07",
+     "principio": "Dobecilato de calcio 500mg tabletas",
+     "marca": "Doxium"
+    },
+    {
+     "product": "med-08",
+     "principio": "Medroxiprogesterona 5mg Tabletas",
+     "marca": "Provera"
+    },
+    {
+     "product": "med-09",
+     "principio": "Hidroclorotiazida con triamterno 25mg/50mg Tabletas Ranuradas",
+     "marca": "Triacil"
+    },
+    {
+     "product": "med-10",
+     "principio": "Perindopril 5 mg Tabletas",
+     "marca": "Coversyl"
+    },
+    {
+     "product": "med-11",
+     "principio": "Dimenhidrinato 50 mg Tabletas",
+     "marca": "Dramanine"
+    },
+    {
+     "product": "med-12",
+     "principio": "Simeticona 40 mg Tabletas",
+     "marca": "Aero-Om"
+    },
+    {
+     "product": "med-13",
+     "principio": "Complejo B Jarabe",
+     "marca": "Vitabex"
+    },
+    {
+     "product": "med-14",
+     "principio": "Etinilestradiol/Levonorgestrel ó Gestodeno 0.02-.03 mg/0.015mg ó 0.075mg Caja",
+     "marca": "Microgynon"
+    },
+    {
+     "product": "med-15",
+     "principio": "Metronidazol 500 mg Ôvulo Vaginal",
+     "marca": "Flagyl"
+    },
+    {
+     "product": "med-16",
+     "principio": "Paracetamol 500mg Tableta",
+     "marca": "Tylenol"
+    },
+    {
+     "product": "med-17",
+     "principio": "Salbutamol 100 mcg x inhalación",
+     "marca": "Ventolin"
+    },
+    {
+     "product": "med-18",
+     "principio": "Sitagliptina 100 mg Tabletas",
+     "marca": "Januvia"
+    },
+    {
+     "product": "med-19",
+     "principio": "Diclofenaco Potásico 50 mg tabletas ó cápsulas",
+     "marca": "Cataflam"
+    },
+    {
+     "product": "med-20",
+     "principio": "Fusidato Sódico 2% ungüento",
+     "marca": "Fucidin"
+    },
+    {
+     "product": "med-21",
+     "principio": "Sales de Rehidratación oral (polvo)",
+     "marca": "Electrolistos Apo"
+    },
+    {
+     "product": "med-22",
+     "principio": "Clorfeniramina Maleato/Acetaminofen 0.50-1mg/100mg solución",
+     "marca": "Corilín"
+    },
+    {
+     "product": "med-23",
+     "principio": "Enzimas pancreáticas: pancreatina (lipasa, amilasa y proteasa) 150mg cápsulas con microesferas ácido resistentes",
+     "marca": "Enzypride"
+    },
+    {
+     "product": "med-24",
+     "principio": "Albendazol 40 mg/ml Suspensión 10 ml",
+     "marca": "Zentel"
+    },
+    {
+     "product": "med-25",
+     "principio": "Amlodipina 5 mg Tableta",
+     "marca": "Norvasc"
+    }
+   ]
+  },
+  {
+   "id": "cba",
+   "type": "acodeco_cba",
+   "dataset_url": "https://www.datosabiertos.gob.pa/dataset/acodeco-precios-de-productos-de-cba-2022",
+   "license": "CC-BY (ACODECO, datosabiertos.gob.pa)",
+   "files": [
+    {
+     "path": "datasets/acodeco_cba_2022-01.csv",
+     "month": "2022-01"
+    },
+    {
+     "path": "datasets/acodeco_cba_2022-02.csv",
+     "month": "2022-02"
+    },
+    {
+     "path": "datasets/acodeco_cba_2022-03.csv",
+     "month": "2022-03"
+    },
+    {
+     "path": "datasets/acodeco_cba_2022-04.csv",
+     "month": "2022-04"
+    },
+    {
+     "path": "datasets/acodeco_cba_2022-05.csv",
+     "month": "2022-05"
+    },
+    {
+     "path": "datasets/acodeco_cba_2022-06.csv",
+     "month": "2022-06"
+    }
+   ],
+   "stores": [
+    "REY 12 DE OCTUBRE",
+    "SUPER 99 LOS ANDES",
+    "RIBA SMITH BELLA VISTA",
+    "XTRA RICARDO J. ALFARO",
+    "EL MACHETAZO SAN MIGUELITO",
+    "EL FUERTE SAN MIGUELITO"
+   ],
+   "items": [
+    {
+     "product": "sup-01",
+     "producto": "Pulpa Negra"
+    },
+    {
+     "product": "sup-02",
+     "producto": "Pollo Entero s/plumas"
+    },
+    {
+     "product": "sup-03",
+     "producto": "Sardina en Salsa de Tomate sin Picante"
+    },
+    {
+     "product": "sup-04",
+     "producto": "Codito"
+    },
+    {
+     "product": "sup-05",
+     "producto": "Crema  de Maíz"
+    },
+    {
+     "product": "sup-06",
+     "producto": "Hojuelas de Maíz (corn flakes) cajeta"
+    },
+    {
+     "product": "sup-07",
+     "producto": "Macarrones (espaguetti) Cal 3- 5"
+    },
+    {
+     "product": "sup-08",
+     "producto": "Tortilla de Maíz"
+    },
+    {
+     "product": "sup-09",
+     "producto": "Cebolla Amarilla"
+    },
+    {
+     "product": "sup-10",
+     "producto": "Papa Nacional"
+    },
+    {
+     "product": "sup-11",
+     "producto": "Tomate Nacional (Perita ó 3 x 3)"
+    },
+    {
+     "product": "sup-12",
+     "producto": "Zanahoria"
+    },
+    {
+     "product": "sup-13",
+     "producto": "Porotos Rojos"
+    },
+    {
+     "product": "sup-14",
+     "producto": "Leche en Polvo entera instantánea"
+    },
+    {
+     "product": "sup-15",
+     "producto": "Leche Evaporada"
+    },
+    {
+     "product": "sup-16",
+     "producto": "Leche Fresca y Pasteurizada"
+    },
+    {
+     "product": "sup-17",
+     "producto": "Queso Blanco Prensado Bajo en Sal"
+    },
+    {
+     "product": "sup-18",
+     "producto": "Huevos Medianos de Gallina"
+    },
+    {
+     "product": "sup-19",
+     "producto": "Café Molido Tradicional"
+    },
+    {
+     "product": "sup-20",
+     "producto": "Jugo de Naranja"
+    },
+    {
+     "product": "sup-21",
+     "producto": "Mayonesa"
+    },
+    {
+     "product": "sup-22",
+     "producto": "Pasta de Tomate"
+    },
+    {
+     "product": "sup-23",
+     "producto": "Sal"
+    },
+    {
+     "product": "sup-24",
+     "producto": "Salsa de Tomate"
+    },
+    {
+     "product": "sup-25",
+     "producto": "Soda en envase plástico"
+    }
+   ]
+  },
+  {
+   "id": "multimax",
+   "type": "shopify",
+   "store": {
+    "name": "Multimax",
+    "base_url": "https://www.multimax.net",
+    "request_delay_seconds": 2,
+    "max_requests_per_run": 150
+   },
+   "items": [
+    {
+     "handle": "samsung-odyssey-g5-g55c-curvo-monitor-27-gaming-qhd-2560-x-1440-165hz-2500-1-hdmi-1-dp-1-ls27cg552enxza",
+     "product": "ele-01"
+    },
+    {
+     "handle": "canon-pixma-ts3610-7-ppm-4-ppm-600-x-1200-wifi-6670c004aa-multifunc-inkjet-printer",
+     "product": "ele-02"
+    },
+    {
+     "handle": "lg-65nu850bpsa-awp-smart-tv-65-uhd-nano-4k-3840x2160-web-os-hdmi-usb-wifi-dvb-t",
+     "product": "ele-03"
+    },
+    {
+     "handle": "canon-pixma-g3170-11-ipm-6-0-ipm-wifi-5805c004aa-inkjet-printer",
+     "product": "ele-04"
+    },
+    {
+     "handle": "jbl-partybox-330-280w-rms-bt-light-15hrs-batt-auracast-ipx4-jblpb330blkam-bocinas-bluetooth",
+     "product": "ele-05"
+    },
+    {
+     "handle": "hisense-85q6qv-smart-tv-85-qled-uhd-4k-3840aƒa-2160-vidaa-hdmi-usb-audio-lan-60hz-dvb-t2-isdb-t",
+     "product": "ele-06"
+    },
+    {
+     "handle": "hisense-43q4sv-tv-43-fhd-qled-vidaa-hdmi-usb-dvb-t-60hz",
+     "product": "ele-07"
+    },
+    {
+     "handle": "jbl-cinema-sb595-440w-3-1-2ch-with-true-dolby-atmos-sub-wireless-6-5-hdmi-earc-bt-black-sound-bar-jblsb595blkca",
+     "product": "ele-08"
+    },
+    {
+     "handle": "hisense-50q4sv-tv-50-fhd-qled-vidaa-hdmi-usb-dvb-t-60hz",
+     "product": "ele-09"
+    },
+    {
+     "handle": "sony-ht-s40r-600w-5-1ch-hdmi-1-bt-optica-usb1-sound-bar-13046989",
+     "product": "ele-10"
+    },
+    {
+     "handle": "samsung-un50u8000fpxpa-50-uhd-tv-4k-smart-hdmi-usb-wifi-bt-dvb-t-isdb-t",
+     "product": "ele-11"
+    },
+    {
+     "handle": "dell-dc15255-amd-ryzen-5-7520u-8gb-ram-512gb-ssd-win-11-home-15-6-inch-jmf3d-notebook-middle-lv",
+     "product": "ele-12"
+    },
+    {
+     "handle": "jbl-partybox-130-200w-rms-bt-light-15hrs-batt-auracast-ipx4-jblpb130blkam-bocinas-bluetooth",
+     "product": "ele-13"
+    },
+    {
+     "handle": "hp-15-fc0250la-amd-ryzen-5-7520u-8gb-ram-512gb-ssd-15-6-windows-11",
+     "product": "ele-14"
+    },
+    {
+     "handle": "tcl-50s5k-50-fhd-qled-tv-android-wifi-bt-5-0-usb-hdmi-60hz-dvb-t2",
+     "product": "ele-15"
+    },
+    {
+     "handle": "epson-ecotank-l3350-33-ppm-15-ppm-5760-x-1440-c11cl62301-multifunc-inkjet-printer",
+     "product": "ele-16"
+    },
+    {
+     "handle": "tcl-75c6k-75-mini-led-tv-4k-3840x2160-google-tv-wifi-bt-5-0-usb-hdmi-120hz-isdb-t",
+     "product": "ele-17"
+    },
+    {
+     "handle": "tcl-55p8l-tv-55-qled-4k-3840x2160-google-tv-wifi-bt-5-0-usb-hdmi-120hz-isdb-t",
+     "product": "ele-18"
+    },
+    {
+     "handle": "samsung-galaxy-a37-5g-6-7-fhd-8gb-ram-256gb-android-14-12mp-gray-sm-a376bzakgto-celular-gsm-smartphone",
+     "product": "ele-19"
+    },
+    {
+     "handle": "hisense-40q4sv-40-fhd-qled-tv-vidaa-hdmi-usb-dvb-t-60hz",
+     "product": "ele-20"
+    },
+    {
+     "handle": "samsung-qn55q7faapxpa-tv-55-qled-4k-smart-hdmi-3-usb-2-wi-fi-bt-lan-dvb-t-isdb-t",
+     "product": "ele-21"
+    },
+    {
+     "handle": "hp-14-ep0331la-intel-core-i3-1315u-8gb-ram-512gb-ssd-14-windows-11",
+     "product": "ele-22"
+    },
+    {
+     "handle": "canon-eos-r100-mirrorless-24-1mp-cmos-lcd-3-00-wifi-bt-digic8-rf-s18-45mm-f4-5-6-3-is-stm-6052c012aa-camara-digital-slr",
+     "product": "ele-23"
+    },
+    {
+     "handle": "belkin-powerbank-10k-20w-integrated-usb-c-cable-black-bpb021fqbk-acc-celular-cargador",
+     "product": "ele-24"
+    },
+    {
+     "handle": "samsung-s3-s30gd-essential-curvo-monitor-27-fhd-1920x1080-100hz-hdmi-1-vga-1-ls27d366ganxza",
+     "product": "ele-25"
+    },
+    {
+     "handle": "samsung-un55m70hapxpa-tv-55-mini-led-uhd-4k-smart-hdr10-tizen-hdmi-usb-wifi-bt-60hz-dvb-t-isdb-t",
+     "product": "ele-26"
+    },
+    {
+     "handle": "hp-15-fc0287la-amd-ryzen-7-7730u-8gb-ram-512gb-ssd-windows-11-15-6-inch-c92pxla-notebook-high-lv",
+     "product": "ele-27"
+    },
+    {
+     "handle": "canon-pixma-g4170-multifuncional-con-adf-sistema-de-tanque-de-tinta-wi-fi",
+     "product": "ele-28"
+    },
+    {
+     "handle": "tcl-65p7l-tv-65-qled-4k-3840x2160-google-tv-wifi-4-bt-5-0-usb-hdmi-60hz-isdb-t",
+     "product": "ele-29"
+    },
+    {
+     "handle": "epson-l1350-11-ppm-6-ppm-5760-x-1440-c11cl65301-inkjet-printer",
+     "product": "ele-30"
+    },
+    {
+     "handle": "epson-ecotank-l4360-33-ppm-15-ppm-res-5760-x-1440-wi-fi-direct-c11cl41301-multifunc-inkjet-printer",
+     "product": "ele-31"
+    },
+    {
+     "handle": "lg-55nu850bpsa-awp-smart-tv-55-uhd-nano-4k-3840x2160-web-os-hdmi-usb-wifi-dvb-t",
+     "product": "ele-32"
+    },
+    {
+     "handle": "black-decker-cm0322-0sdla-cafetera-12-tazas-programable-electrodomesticos",
+     "product": "hog-01"
+    },
+    {
+     "handle": "hisense-atr122cj-12-000btu-inverter-seer-18-wifi-a-c",
+     "product": "hog-02"
+    },
+    {
+     "handle": "whirlpool-lwfr5050s-estufa-gas-30-gris-air-fryer-lwfr5050s",
+     "product": "hog-03"
+    },
+    {
+     "handle": "kit-promo-panasonic-su24bkv-24-000btu-inverter-seer-22-a-c",
+     "product": "hog-04"
+    },
+    {
+     "handle": "hisense-rs3p558nmcb-19-1-cu-ft-gris-dispensador-rs3p558nmcb-side-by-side-refrigeradora",
+     "product": "hog-05"
+    },
+    {
+     "handle": "whirlpool-8mwtw2224mpm-22kg-agitador-8mwtw2224mpm-lavadora-carga-superior",
+     "product": "hog-06"
+    },
+    {
+     "handle": "ninja-dz201laa-air-fryer-doble-canasta-6-en-1-electrodomesticos",
+     "product": "hog-07"
+    },
+    {
+     "handle": "ninja-ce250-cafetera-12-tazas-programable-electrodomesticos",
+     "product": "hog-08"
+    },
+    {
+     "handle": "hotline-hlgr3001-estufa-gas-30-copete-hlgr3001",
+     "product": "hog-09"
+    },
+    {
+     "handle": "hisense-atr242hb-24-000btu-r32-wifi-negro-seer-19-98-a-c-split-inverter",
+     "product": "hog-10"
+    },
+    {
+     "handle": "rca-rcao125bx-air-fryer-12-litros-7-en-1-electrodomesticos",
+     "product": "hog-11"
+    },
+    {
+     "handle": "hamilton-beach-hb53530-licuadora-800w-jarra-vidrio-48oz-negra-electrodomesticos",
+     "product": "hog-12"
+    },
+    {
+     "handle": "ninja-bn701laa-profesional-plus-con-auto-iq-licuadora-electrodomesticos",
+     "product": "hog-13"
+    },
+    {
+     "handle": "rca-rcsf91da-9-1-cu-ft-luz-led-negro-congelador-horizontal",
+     "product": "hog-14"
+    },
+    {
+     "handle": "aire-acondicionado-hisense-atr182cj-inverter-18-000btu-wi-fi",
+     "product": "hog-15"
+    },
+    {
+     "handle": "frigidaire-ffh07s3n5aw-7-pies-cubicos-blanco-congelador-horizontal",
+     "product": "hog-16"
+    },
+    {
+     "handle": "shark-s8201-steam-and-scrub-trapeador-aspiradora-convencional",
+     "product": "hog-17"
+    },
+    {
+     "handle": "ninja-gr101-sizzle-parrilla-y-plancha-de-interior-10-en-1-xl-conveccion-electrodomesticos",
+     "product": "hog-18"
+    },
+    {
+     "handle": "lg-wm23vfxs6-23kg-gris-wm23vfxs6-asseecd-carga-frontal-lavadora",
+     "product": "hog-19"
+    },
+    {
+     "handle": "samsung-nx24bg45411vap-estufa-gas-24-nx24bg45411vap",
+     "product": "hog-20"
+    },
+    {
+     "handle": "hisense-wt5k1623dt-16kg-gris-8-ciclos-wt5k1623dt-lavadora-carga-superior",
+     "product": "hog-21"
+    },
+    {
+     "handle": "brother-xl2800-xl2800-maquina-de-coser-27-puntadas-brother",
+     "product": "hog-22"
+    },
+    {
+     "handle": "samsung-mg32dg4524atap-1-1-cu-ft-silver-horno-micro-ondas",
+     "product": "hog-23"
+    },
+    {
+     "handle": "hotline-hlwm1602-16kg-con-bomba-hlwm1602-semi-automatica-lavadora",
+     "product": "hog-24"
+    },
+    {
+     "handle": "mabe-cem7641bsis2-estufa-gas-30-gris-copete-enc-elec-cem7641bsis2",
+     "product": "hog-25"
+    },
+    {
+     "handle": "aire-acondicionado-hisense-premium-series-atr182hb-18-000btu-inverter-seer-20-wifi",
+     "product": "hog-26"
+    },
+    {
+     "handle": "maquina-para-hacer-helados-ninja-nc301laa",
+     "product": "hog-27"
+    },
+    {
+     "handle": "hamilton-beach-hb70450b-procesador-de-alimentos-6-tazas-electrodomesticos",
+     "product": "hog-28"
+    },
+    {
+     "handle": "hisense-rt3n375naca-14-ft3-ss-inverter-rt3n375naca-top-mount-refrigeradora",
+     "product": "hog-29"
+    },
+    {
+     "handle": "whirlpool-lwfr3400b-estufa-gas-30-negra-lwfr3400b",
+     "product": "hog-30"
+    },
+    {
+     "handle": "whirlpool-woa120s-24-gas-acero-inox-conveccion-horno-convencional",
+     "product": "hog-31"
+    },
+    {
+     "handle": "hisense-rs190p5esr-15-6-cu-ft-nverter-disp-hielo-y-agua-silver-rs190p5esr-side-by-side-refrigeradora",
+     "product": "hog-32"
+    }
+   ]
+  },
+  {
+   "id": "titan",
+   "type": "shopify",
+   "store": {
+    "name": "Titan",
+    "base_url": "https://www.titan.com.pa",
+    "request_delay_seconds": 2,
+    "max_requests_per_run": 150
+   },
+   "items": [
+    {
+     "handle": "samsung-ls27cg552enxza",
+     "product": "ele-01"
+    },
+    {
+     "handle": "impresora-canon-pixma-ts3610",
+     "product": "ele-02"
+    },
+    {
+     "handle": "lg-65nu850bpsa",
+     "product": "ele-03"
+    },
+    {
+     "handle": "impresora-canon-pixma-g3170",
+     "product": "ele-04"
+    },
+    {
+     "handle": "jbl-jblpb330blkam",
+     "product": "ele-05"
+    },
+    {
+     "handle": "televisor-hisense-85-qled-smart-tv-4k-uhd-85q6qv",
+     "product": "ele-06"
+    },
+    {
+     "handle": "hisense-43q4sv",
+     "product": "ele-07"
+    },
+    {
+     "handle": "barra-de-sonido-jbl-sb595-negro-jblsb595blkca",
+     "product": "ele-08"
+    },
+    {
+     "handle": "hisense-50q4sv",
+     "product": "ele-09"
+    },
+    {
+     "handle": "teatro-en-casa-sony-5-1-canales-ht-s40r-con-parlantes",
+     "product": "ele-10"
+    },
+    {
+     "handle": "samsung-un50u8000fpxpa",
+     "product": "ele-11"
+    },
+    {
+     "handle": "dell-jmf3d",
+     "product": "ele-12"
+    },
+    {
+     "handle": "jbl-jblpb130blkam",
+     "product": "ele-13"
+    },
+    {
+     "handle": "laptop-hp-15-fc0250la-amd-ryzen-5-8gb-ram-512gb-ssd-blu",
+     "product": "ele-14"
+    },
+    {
+     "handle": "televisor-tcl-50-qled-full-hd-smart-tv-google-tv-50s5k-a",
+     "product": "ele-15"
+    },
+    {
+     "handle": "epson-ps0010269c11cl62301",
+     "product": "ele-16"
+    },
+    {
+     "handle": "televisor-tcl-75pl-4kuhd-qdmini-led-smart-75c6k",
+     "product": "ele-17"
+    },
+    {
+     "handle": "televisor-tcl-55pl-4k-uhd-qled-tv-smart-55p8l",
+     "product": "ele-18"
+    },
+    {
+     "handle": "samsung-sm-a376bzakgto",
+     "product": "ele-19"
+    },
+    {
+     "handle": "hisense-40q4sv",
+     "product": "ele-20"
+    },
+    {
+     "handle": "samsung-qn55q7faapxpa",
+     "product": "ele-21"
+    },
+    {
+     "handle": "hp-d0cp3laabm",
+     "product": "ele-22"
+    },
+    {
+     "handle": "canon-6052c012aa",
+     "product": "ele-23"
+    },
+    {
+     "handle": "belkin-bpb021fqbk",
+     "product": "ele-24"
+    },
+    {
+     "handle": "samsung-ls27d366ganxza",
+     "product": "ele-25"
+    },
+    {
+     "handle": "televisor-samsung-55plg-smart-uhd-4k",
+     "product": "ele-26"
+    },
+    {
+     "handle": "hp-c92pxlaabm",
+     "product": "ele-27"
+    },
+    {
+     "handle": "impresora-canon-pixma-g4170",
+     "product": "ele-28"
+    },
+    {
+     "handle": "televisor-tcl-65-4k-uhd-qled-smart-tv-google-tv-65p7l",
+     "product": "ele-29"
+    },
+    {
+     "handle": "epson-ps0010390c11cl65301",
+     "product": "ele-30"
+    },
+    {
+     "handle": "epson-ps0009392c11cl41301",
+     "product": "ele-31"
+    },
+    {
+     "handle": "televisor-lg-55plg-led-smart-4k",
+     "product": "ele-32"
+    },
+    {
+     "handle": "blackdecker-cm0322-0sdla",
+     "product": "hog-01"
+    },
+    {
+     "handle": "hisense-atr122cj-iduodu",
+     "product": "hog-02"
+    },
+    {
+     "handle": "whirlpool-lwfr5050s",
+     "product": "hog-03"
+    },
+    {
+     "handle": "panasonic-cscu-su24bkv-2",
+     "product": "hog-04"
+    },
+    {
+     "handle": "hisense-rs3p558nmcb",
+     "product": "hog-05"
+    },
+    {
+     "handle": "whirlpool-8mwtw2224mpm",
+     "product": "hog-06"
+    },
+    {
+     "handle": "freidora-de-aire-ninja-de-7-6-l-con-2-canastas-dz201laa",
+     "product": "hog-07"
+    },
+    {
+     "handle": "ninja-ce250",
+     "product": "hog-08"
+    },
+    {
+     "handle": "estufa-a-gas-hotline-30-5-quemadores-hlgr3001",
+     "product": "hog-09"
+    },
+    {
+     "handle": "hisense-atr242hb-iduodu",
+     "product": "hog-10"
+    },
+    {
+     "handle": "rca-rcao125bx",
+     "product": "hog-11"
+    },
+    {
+     "handle": "hamilton-beach-hb53530",
+     "product": "hog-12"
+    },
+    {
+     "handle": "licuadora-profesional-plus-auto-iq-ninja-72-onzas-1400w-bn701-panama",
+     "product": "hog-13"
+    },
+    {
+     "handle": "rca-rcsf91da",
+     "product": "hog-14"
+    },
+    {
+     "handle": "hisense-atr182cj-iduodu",
+     "product": "hog-15"
+    },
+    {
+     "handle": "frigidaire-ffh07s3n5aw",
+     "product": "hog-16"
+    },
+    {
+     "handle": "ninja-s8201",
+     "product": "hog-17"
+    },
+    {
+     "handle": "ninja-gr101",
+     "product": "hog-18"
+    },
+    {
+     "handle": "lg-wm23vfxs6",
+     "product": "hog-19"
+    },
+    {
+     "handle": "samsung-nx24bg45411vap",
+     "product": "hog-20"
+    },
+    {
+     "handle": "lavadora-automatica-hisense-de-16-kg-gris-titanio-wt5k1623dt",
+     "product": "hog-21"
+    },
+    {
+     "handle": "maquina-de-coser-brother-27-puntadas-xl2800",
+     "product": "hog-22"
+    },
+    {
+     "handle": "samsung-mg32dg4524atap",
+     "product": "hog-23"
+    },
+    {
+     "handle": "hotline-hlwm1602",
+     "product": "hog-24"
+    },
+    {
+     "handle": "mabe-cem7641bsis2",
+     "product": "hog-25"
+    },
+    {
+     "handle": "hisense-atr182hb-iduodu",
+     "product": "hog-26"
+    },
+    {
+     "handle": "maquina-helado-creami-ninja-nc301laa",
+     "product": "hog-27"
+    },
+    {
+     "handle": "hamilton-beach-hb70450b",
+     "product": "hog-28"
+    },
+    {
+     "handle": "hisense-rt3n375naca",
+     "product": "hog-29"
+    },
+    {
+     "handle": "whirlpool-lwfr3400b",
+     "product": "hog-30"
+    },
+    {
+     "handle": "whirlpool-woa120s",
+     "product": "hog-31"
+    },
+    {
+     "handle": "hisense-rs190p5esr",
+     "product": "hog-32"
+    }
+   ]
+  },
+  {
+   "id": "arrocha",
+   "type": "shopify",
+   "store": {
+    "name": "Arrocha",
+    "base_url": "https://www.arrocha.com",
+    "request_delay_seconds": 2,
+    "max_requests_per_run": 150
+   },
+   "items": [
+    {
+     "handle": "laptop-hp-15-fc0250la-15-6-fhd-amd-ryzen-5-7520u-8gb-ram-lpddr5-512gb-ssd-nvme",
+     "product": "ele-14"
+    },
+    {
+     "handle": "laptop-hp-15-fc0287la-clamshell-15-6-spa-r7-7730u-8gb-512gb-w11h",
+     "product": "ele-27"
+    },
+    {
+     "handle": "impresora-canon-pixma-g4170-multifuncional-wifi-megatank-alto-rendimiento",
+     "product": "ele-28"
+    },
+    {
+     "handle": "essence-essence-baby-got-blush-10",
+     "product": "mak-01"
+    },
+    {
+     "handle": "essence-baby-got-bronze-bronzing-stick-20",
+     "product": "mak-02"
+    },
+    {
+     "handle": "essence-extreme-shine-volume-lipgloss-13",
+     "product": "mak-03"
+    },
+    {
+     "handle": "essence-extreme-shine-volume-lipgloss-103",
+     "product": "mak-04"
+    },
+    {
+     "handle": "max-factor-false-lash-epic-mascara-black",
+     "product": "mak-05"
+    },
+    {
+     "handle": "l-oreal-paris-infallible-full-wear-concealer",
+     "product": "mak-06",
+     "variant": 40612567318683
+    },
+    {
+     "handle": "essence-essence-magic-filter-glow-booster-30",
+     "product": "mak-07"
+    },
+    {
+     "handle": "essence-extreme-shine-volume-lipgloss-101",
+     "product": "mak-08"
+    },
+    {
+     "handle": "essence-esse-8h-matte-comfort-lipliner-08",
+     "product": "mak-09"
+    },
+    {
+     "handle": "essence-gel-nail-colour-68",
+     "product": "mak-10"
+    },
+    {
+     "handle": "essence-eyebrow-designer-04",
+     "product": "mak-11"
+    },
+    {
+     "handle": "essence-essence-baby-got-blush-30",
+     "product": "mak-12"
+    },
+    {
+     "handle": "essence-essence-magic-filter-glow-booster-40",
+     "product": "mak-13"
+    },
+    {
+     "handle": "essence-essence-magic-filter-glow-booster-20",
+     "product": "mak-14"
+    },
+    {
+     "handle": "essence-eyebrow-designer-01",
+     "product": "mak-15"
+    },
+    {
+     "handle": "essence-eyebrow-designer-02",
+     "product": "mak-16"
+    },
+    {
+     "handle": "essence-essence-brighten-up-banana-powder-20",
+     "product": "mak-17"
+    },
+    {
+     "handle": "essence-esse-8h-matte-comfort-lipliner-01",
+     "product": "mak-18"
+    },
+    {
+     "handle": "essence-baby-got-blush-50",
+     "product": "mak-19"
+    },
+    {
+     "handle": "essence-8h-matte-comfort-lipliner-15",
+     "product": "mak-20"
+    },
+    {
+     "handle": "maybelline-lash-sensational-waterproof-mascara-very-black",
+     "product": "mak-21"
+    },
+    {
+     "handle": "covergirl-trunaked-eye-shadow-scence-palette-sunsets-830",
+     "product": "mak-22"
+    },
+    {
+     "handle": "essence-coverstick-20",
+     "product": "mak-23"
+    },
+    {
+     "handle": "essence-colour-it-liquid-eyeliner-03",
+     "product": "mak-24"
+    },
+    {
+     "handle": "absolute-n-y-iluminador-skin-glow",
+     "product": "mak-25",
+     "variant": 42228387479707
+    },
+    {
+     "handle": "essence-ess-make-me-brow-eyebr-gel-mascara-02",
+     "product": "mak-26"
+    },
+    {
+     "handle": "essence-coverstick-30",
+     "product": "mak-27"
+    }
+   ]
+  },
+  {
+   "id": "aliss",
+   "type": "web",
+   "extractor": "microdata",
+   "store": {
+    "name": "Aliss",
+    "base_url": "https://aliss.com.pa",
+    "request_delay_seconds": 3,
+    "max_requests_per_run": 150
+   },
+   "items": [
+    {
+     "url": "https://aliss.com.pa/baby-got-blush-10-236322",
+     "product": "mak-01"
+    },
+    {
+     "url": "https://aliss.com.pa/baby-got-bronze-bronzing-stick-20-237721",
+     "product": "mak-02"
+    },
+    {
+     "url": "https://aliss.com.pa/extreme-shine-volume-lipgloss-13-237713",
+     "product": "mak-03"
+    },
+    {
+     "url": "https://aliss.com.pa/extreme-shine-volume-lipgloss-103-226976",
+     "product": "mak-04"
+    },
+    {
+     "url": "https://aliss.com.pa/max-factor-mascara-false-lash-epic-black-213536",
+     "product": "mak-05"
+    },
+    {
+     "url": "https://aliss.com.pa/infallible-full-wear-concealer-pecan-214412",
+     "product": "mak-06"
+    },
+    {
+     "url": "https://aliss.com.pa/magic-filter-glow-booster-30-236339",
+     "product": "mak-07"
+    },
+    {
+     "url": "https://aliss.com.pa/extreme-shine-volume-lipgloss-101-226974",
+     "product": "mak-08"
+    },
+    {
+     "url": "https://aliss.com.pa/8h-matte-comfort-lipliner-08-230256",
+     "product": "mak-09"
+    },
+    {
+     "url": "https://aliss.com.pa/gel-nail-colour-68-236332",
+     "product": "mak-10"
+    },
+    {
+     "url": "https://aliss.com.pa/eyebrow-designer-04-226066",
+     "product": "mak-11"
+    },
+    {
+     "url": "https://aliss.com.pa/baby-got-blush-30-236323",
+     "product": "mak-12"
+    },
+    {
+     "url": "https://aliss.com.pa/magic-filter-glow-booster-40-236340",
+     "product": "mak-13"
+    },
+    {
+     "url": "https://aliss.com.pa/magic-filter-glow-booster-20-236338",
+     "product": "mak-14"
+    },
+    {
+     "url": "https://aliss.com.pa/eyebrow-designer-01-226064",
+     "product": "mak-15"
+    },
+    {
+     "url": "https://aliss.com.pa/eyebrow-designer-02-226065",
+     "product": "mak-16"
+    },
+    {
+     "url": "https://aliss.com.pa/brighten-up-banana-powder-20-232573",
+     "product": "mak-17"
+    },
+    {
+     "url": "https://aliss.com.pa/8h-matte-comfort-lipliner-01-230286",
+     "product": "mak-18"
+    },
+    {
+     "url": "https://aliss.com.pa/baby-got-blush-50-237724",
+     "product": "mak-19"
+    },
+    {
+     "url": "https://aliss.com.pa/8h-matte-comfort-lipliner-15-237715",
+     "product": "mak-20"
+    },
+    {
+     "url": "https://aliss.com.pa/lash-sensational-waterproof-very-black-214539",
+     "product": "mak-21"
+    },
+    {
+     "url": "https://aliss.com.pa/trunaked-eye-shadow-palette-830-sunsets-212223",
+     "product": "mak-22"
+    },
+    {
+     "url": "https://aliss.com.pa/coverstick-corrector-20-226147",
+     "product": "mak-23"
+    },
+    {
+     "url": "https://aliss.com.pa/eyeliner-liquido-colour-it-03-237699",
+     "product": "mak-24"
+    },
+    {
+     "url": "https://aliss.com.pa/absolute-iluminador-skin-glow-holo-213363",
+     "product": "mak-25"
+    },
+    {
+     "url": "https://aliss.com.pa/make-me-brow-eyebrow-gel-mascara-02-226087",
+     "product": "mak-26"
+    },
+    {
+     "url": "https://aliss.com.pa/coverstick-corrector-30-226148",
+     "product": "mak-27"
+    }
+   ]
+  }
+ ]
+}

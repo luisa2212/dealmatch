@@ -11,6 +11,12 @@
     "test:backend": "sh scripts/test-backend.sh",
     "test:frontend": "sh scripts/test-frontend.sh",
     "docker:up": "docker compose up --build",
-    "docker:down": "docker compose down"
+    "docker:down": "docker compose down",
+    "datos:cargar": "sh scripts/datos.sh cargar",
+    "datos:reiniciar": "sh scripts/datos.sh reiniciar",
+    "datos:capturar": "sh scripts/datos.sh capturar",
+    "datos:exportar": "sh scripts/datos.sh exportar",
+    "docker:datos": "DOCKER=1 sh scripts/datos.sh cargar",
+    "docker:programado": "docker compose --profile programado up --build"
   }
 }
