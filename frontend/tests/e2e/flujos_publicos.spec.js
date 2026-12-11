@@ -45,8 +45,8 @@ test('T-E2E-004 comparar un producto', async ({ page }, info) => {
   await expect(page.getByRole('heading', { name: 'Especificaciones' })).toBeVisible()
   const ofertas = page.getByTestId('oferta')
   await expect(ofertas).toHaveCount(2) // A y B; ni C (pendiente) ni D (inactiva)
-  await expect(page.getByText('Tienda C')).toHaveCount(0)
-  await expect(page.getByText('Tienda D')).toHaveCount(0)
+  await expect(page.locator('.detalle-ofertas')).not.toContainText('Tienda C')
+  await expect(page.locator('.detalle-ofertas')).not.toContainText('Tienda D')
   const b = ofertas.filter({ hasText: 'Tienda B' })
   const a = ofertas.filter({ hasText: 'Tienda A' })
   await expect(b).toContainText('Mejor precio')
@@ -70,10 +70,13 @@ test('T-E2E-005 visitar tienda externa en pestaña nueva', async ({ page, contex
   const enlace = page.getByTestId('oferta').filter({ hasText: 'Tienda B' }).getByRole('link', { name: /Ir a Tienda B/ })
   await expect(enlace).toHaveAttribute('target', '_blank')
   await expect(enlace).toHaveAttribute('rel', /noopener/)
+  // La interceptación se pone en el CONTEXTO antes del clic: la pestaña nueva tampoco sale a la red.
+  const pedidas = []
+  await context.route(/^https:\/\/tiendab\.example\//, (r) => { pedidas.push(r.request().url()); return r.fulfill({ status: 200, body: 'externo-interceptado' }) })
   const [nueva] = await Promise.all([context.waitForEvent('page'), enlace.click()])
-  await context.route(/.*/, (r) => r.fulfill({ status: 200, body: 'externo-interceptado' }))
-  await nueva.waitForLoadState().catch(() => {})
+  await nueva.waitForLoadState()
   expect(nueva.url()).toMatch(/^https:\/\/tiendab\.example\/p\//)
+  expect(pedidas.length).toBeGreaterThan(0)
 })
 
 test('T-E2E-006 consultar historial sin rellenar huecos', async ({ page }) => {
@@ -82,7 +85,9 @@ test('T-E2E-006 consultar historial sin rellenar huecos', async ({ page }) => {
   await expect(page.getByTestId('grafico-historial')).toBeVisible()
   await page.getByText(/Ver registros/).click()
   const filas = page.getByTestId('tabla-historial').locator('tbody tr')
-  await expect(filas).toHaveCount(3) // A: 2 registros (con hueco), B: 1. Ninguno inventado.
+  // A: 2 registros separados 20 días (hueco sin rellenar), B: 1, D: 1 (tienda hoy inactiva: su historia
+  // real se conserva, T-API-009). C (coincidencia pendiente) nunca aparece. Ningún punto inventado.
+  await expect(filas).toHaveCount(4)
   const textos = await filas.allInnerTexts()
   expect(textos.join('\n')).toMatch(/Tienda A[\s\S]*\$829\.00/)
   expect(textos.some((t) => t.includes('Tienda B') && t.includes('$779.00'))).toBe(true)

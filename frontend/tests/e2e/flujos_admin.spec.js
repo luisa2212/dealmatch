@@ -1,5 +1,5 @@
 // docs/tdd/06 — T-E2E-009, 010, 011 (panel administrativo con identidad simulada, T-AUT-007).
-import { test, expect, API, entrarAdmin, django, sinScrollHorizontal } from './ayuda.js'
+import { test, expect, API, entrarAdmin, django } from './ayuda.js'
 
 const P1 = 'Teléfono X 128 GB Negro'
 
@@ -10,7 +10,7 @@ async function mejorPrecioP1(page) {
 }
 
 async function accion(page, nombre, fila) {
-  await page.getByRole('row').filter({ hasText: fila }).getByRole('checkbox').check()
+  await page.locator('#result_list').getByRole('row').filter({ hasText: fila }).getByRole('checkbox').check()
   await page.locator('select[name="action"]').selectOption({ label: nombre })
   await page.getByRole('button', { name: /^(Ir|Go|Ejecutar)/ }).click()
 }
@@ -24,8 +24,9 @@ test('T-E2E-009 flujo administrativo completo', async ({ page }) => {
   await page.getByLabel('Name').or(page.getByLabel(/Nombre/)).first().fill('Tienda F')
   await page.locator('#id_base_url').fill('https://tiendaf.example')
   await page.locator('input[name="_save"]').click()
-  await expect(page.getByRole('link', { name: 'Tienda F' })).toBeVisible()
-  await page.getByRole('link', { name: 'Tienda F' }).click()
+  const lista = page.locator('#result_list')
+  await expect(lista.getByRole('link', { name: 'Tienda F' })).toBeVisible()
+  await lista.getByRole('link', { name: 'Tienda F' }).click()
   await page.locator('#id_base_url').fill('https://tiendaf2.example')
   await page.locator('input[name="_save"]').click()
   expect(django("from apps.stores.models import Store; print(Store.objects.get(name='Tienda F').base_url)")).toBe('https://tiendaf2.example')
@@ -65,12 +66,11 @@ test('T-E2E-009 flujo administrativo completo', async ({ page }) => {
 
   // 6. Estado de recopilaciones: la de Tienda C falló, con módulo, operación, tienda y error
   await page.goto(`${API}/admin/extraction/extractionrun/`)
-  await page.getByRole('row').filter({ hasText: 'Fallida' }).getByRole('link').first().click()
+  await page.locator('#result_list').getByRole('row').filter({ hasText: 'Fallida' }).getByRole('link').first().click()
   const cuerpo = page.locator('#content')
   await expect(cuerpo).toContainText('extraction · collect')
   await expect(cuerpo).toContainText('Tienda C')
   await expect(cuerpo).toContainText('TimeoutError')
-  await sinScrollHorizontal(page).catch(() => {}) // el panel de Django se revisa en T-E2E-013 solo en público
 })
 
 test('T-E2E-010 acceso administrativo denegado', async ({ page }) => {

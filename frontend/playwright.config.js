@@ -21,6 +21,7 @@ export default defineConfig({
       command: `sh ../scripts/e2e-backend.sh ${API}`,
       url: `http://127.0.0.1:${API}/api/health/`,
       reuseExistingServer: false,
+      stdout: 'ignore',
       timeout: 120_000,
     },
     {
@@ -28,6 +29,7 @@ export default defineConfig({
       url: `http://127.0.0.1:${WEB}`,
       env: { VITE_API_PROXY: `http://127.0.0.1:${API}` },
       reuseExistingServer: false,
+      stdout: 'ignore',
       timeout: 120_000,
     },
   ],

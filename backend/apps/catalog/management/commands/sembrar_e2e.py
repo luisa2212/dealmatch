@@ -1,6 +1,8 @@
 """Siembra los datos canónicos FICTICIOS de docs/tdd/00 §5 para las pruebas E2E (docs/tdd/06).
 Solo funciona con config.settings.e2e: nunca toca la base de la demo."""
+import json
 from datetime import timedelta
+from pathlib import Path
 
 from django.conf import settings
 from django.core.management import BaseCommand, CommandError, call_command
@@ -20,14 +22,15 @@ class Command(BaseCommand):
         if not getattr(settings, "E2E", False):
             raise CommandError("sembrar_e2e solo corre con DJANGO_SETTINGS_MODULE=config.settings.e2e")
         call_command("flush", "--noinput", verbosity=0)
-        call_command("migrate", "catalog", "0002", verbosity=0)  # vuelve a crear las 5 categorías iniciales
-        for nombre in ("Tecnología y electrónica", "Computadoras y accesorios", "Electrodomésticos",
-                       "Hogar y muebles", "Belleza y cuidado personal"):
+        # Las 5 categorías iniciales salen del archivo de datos, no del código (RF-14, T-CAT-003).
+        iniciales = json.loads((Path(__file__).resolve().parents[2] / "data" / "initial_categories.json")
+                               .read_text(encoding="utf-8"))
+        for nombre in iniciales:
             Category.objects.get_or_create(name=nombre)
         ahora = timezone.now()
         hace = lambda **kw: ahora - timedelta(**kw)  # noqa: E731
-        tec = Category.objects.get(name="Tecnología y electrónica")
-        ele = Category.objects.get(name="Electrodomésticos")
+        tec = Category.objects.get(name=iniciales[0])   # P1, P2 (00 §5)
+        ele = Category.objects.get(name=iniciales[2])   # P3
         Category.objects.create(name="Categoría inactiva", is_active=False)
 
         t = {x: Store.objects.create(name=f"Tienda {x}", base_url=f"https://tienda{x.lower()}.example")
