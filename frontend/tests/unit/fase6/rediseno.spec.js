@@ -15,9 +15,9 @@ const base = (extra = {}) => ({
 describe('Tipografía', () => {
   it('T-DS-009 las familias del tema se empaquetan localmente (sin CDN) y se cargan al iniciar', () => {
     const main = leer('src/main.js')
-    expect(main).toMatch(/@fontsource-variable\/literata/)
-    expect(main).toMatch(/@fontsource-variable\/source-sans-3/)
-    expect(leer('src/styles/madriguera.css')).toMatch(/'Literata Variable'/)
+    // Fase 7: el sistema Editorial Bento cambia las familias (T-EB-010); se mantiene la regla de empaquetado local.
+    expect(main).toMatch(/@fontsource-variable\/newsreader/)
+    expect(main).toMatch(/@fontsource-variable\/plus-jakarta-sans/)
     expect(leer('index.html')).not.toMatch(/fonts\.googleapis/)
   })
 })
@@ -29,9 +29,10 @@ describe('Inicio', () => {
     expect(nav.exists()).toBe(true)
     expect(nav.find('a[href="/categoria/9"]').exists()).toBe(true)
   })
-  it('T-DS-011 ofertas recientes en libreta: cada fila con producto, tienda, precio y fecha', async () => {
+  // Fase 7: la libreta pasa a tarjetas horizontales (T-EB-024); el contenido exigido es el mismo.
+  it('T-DS-011 cada oferta reciente muestra producto, tienda, precio y fecha', async () => {
     mockApi(base()); const { w } = await montarEn('/')
-    const fila = w.find('.libreta li')
+    const fila = w.find('[data-testid="oferta-reciente"]')
     expect(fila.text()).toContain('Iluminador Skin Glow')
     expect(fila.text()).toContain('Aliss')
     expect(fila.text()).toContain('$9.75')

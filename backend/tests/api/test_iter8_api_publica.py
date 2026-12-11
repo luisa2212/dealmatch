@@ -95,7 +95,7 @@ def test_T_API_003_solo_categorias_activas_con_id_nombre_slug(api):
     filas = r.json()["results"]
     nombres = {c["name"] for c in filas}
     assert "Hogar y muebles" not in nombres and len(filas) == 4
-    assert all(set(c) == {"id", "name", "slug"} for c in filas)
+    assert all(set(c) == {"id", "name", "slug", "product_count", "offer_count"} for c in filas)  # fase 7 añade conteos
     tec = next(c for c in filas if c["name"] == "Tecnología y electrónica")
     assert tec["slug"] == "tecnologia-y-electronica"
 
@@ -220,7 +220,7 @@ def test_T_API_012_recientes_solo_confiables_y_mas_nueva_primero(api):
     assert ids == [o["A"].pk, o["B"].pk]                            # A (hace 2 h) antes que B (hace 1 día)
     fechas = [x["checked_at"] for x in filas]
     assert all(fechas) and fechas == sorted(fechas, reverse=True)
-    assert filas[0]["product"] == {"id": p1.pk, "name": p1.name}
+    assert filas[0]["product"] == {"id": p1.pk, "name": p1.name, "image": None}  # fase 7 añade imagen
 
 
 def test_recientes_excluye_productos_inactivos(api):

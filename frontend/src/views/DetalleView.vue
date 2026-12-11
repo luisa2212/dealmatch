@@ -10,9 +10,9 @@
         <h1 class="t-h1">{{ p.name }}</h1>
         <p v-if="marcaModelo" class="t-meta">{{ marcaModelo }}</p>
         <p v-if="mejor" class="resumen-mejor">
-          <LenteMejorPrecio etiqueta="Mejor precio" :tamano="26" />
           <span class="t-precio-xl">{{ formatPrecio(mejor.price, mejor.currency) }}</span>
           <span class="resumen-tienda">en {{ mejor.store.name }}</span>
+          <PastillaAhorro etiqueta="Mejor precio" />
         </p>
       </header>
       <div class="detalle-columnas">
@@ -49,7 +49,7 @@ import { useRoute } from 'vue-router'
 import EstadoVista from '@/components/EstadoVista.vue'
 import ImagenProducto from '@/components/ImagenProducto.vue'
 import BotonFavorito from '@/components/BotonFavorito.vue'
-import LenteMejorPrecio from '@/components/LenteMejorPrecio.vue'
+import PastillaAhorro from '@/components/PastillaAhorro.vue'
 import ListaOfertas from '@/components/ListaOfertas.vue'
 import HistorialPrecios from '@/components/HistorialPrecios.vue'
 import { api } from '@/services/api'

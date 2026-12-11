@@ -28,9 +28,27 @@ def get_product_or_error(product_id):
     return p, None
 
 
+def _conteos():
+    """Productos activos y precios comparables (coincidencia aprobada, oferta vigente) por categoría.
+    Alimenta el dato útil de cada bloque bento (fase 7, T-EB-101/102)."""
+    from apps.offers.models import Offer
+    prods, ofs = {}, {}
+    for cat_id in Product.objects.filter(is_active=True).values_list("category_id", flat=True):
+        prods[cat_id] = prods.get(cat_id, 0) + 1
+    vigentes = (Offer.objects.current()
+                .filter(match__status="approved", match__product__is_active=True)
+                .values_list("match__product__category_id", flat=True))
+    for cat_id in vigentes:
+        ofs[cat_id] = ofs.get(cat_id, 0) + 1
+    return prods, ofs
+
+
 class CategoryListView(APIView):
     def get(self, request):
-        filas = [{"id": c.pk, "name": c.name, "slug": slugify(c.name)} for c in Category.objects.active()]
+        prods, ofs = _conteos()
+        filas = [{"id": c.pk, "name": c.name, "slug": slugify(c.name),
+                  "product_count": prods.get(c.pk, 0), "offer_count": ofs.get(c.pk, 0)}
+                 for c in Category.objects.active()]
         return Response({"results": filas})
 
 

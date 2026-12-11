@@ -1,7 +1,7 @@
 // Datos de prueba con la forma real de la API pública (docs/api/API_PUBLICA.md).
 export const categorias = { results: [
-  { id: 9, name: 'Electrónicos', slug: 'electronicos' },
-  { id: 6, name: 'Medicamentos', slug: 'medicamentos' },
+  { id: 9, name: 'Electrónicos', slug: 'electronicos', product_count: 31, offer_count: 64 },
+  { id: 6, name: 'Medicamentos', slug: 'medicamentos', product_count: 25, offer_count: 120 },
 ] }
 
 export const tarjeta = (extra = {}) => ({
@@ -50,5 +50,6 @@ export const historial = { product_id: 63, results: [
 ] }
 
 export const recientes = { results: [
-  { ...oferta({ id: 533, store: { id: 18, name: 'Aliss', logo_url: null }, price: '9.75' }), product: { id: 138, name: 'Iluminador Skin Glow' } },
+  { ...oferta({ id: 533, store: { id: 18, name: 'Aliss', logo_url: null }, price: '9.75' }), product: { id: 138, name: 'Iluminador Skin Glow', image: 'https://cdn.example/glow.jpg' } },
+  { ...oferta({ id: 534, store: { id: 15, name: 'Multimax', logo_url: null }, price: '319.97', is_best_price: false }), product: { id: 63, name: 'Bocina JBL Party Box 130', image: null } },
 ] }

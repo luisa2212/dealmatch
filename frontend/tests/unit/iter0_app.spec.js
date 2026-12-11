@@ -16,6 +16,6 @@ describe('Iteración 0 — esqueleto frontend', () => {
 
   it('Vuetify configurado en español y tema claro (RNF-02, DESIGN.md)', () => {
     expect(vuetify.locale.current.value).toBe('es')
-    expect(vuetify.theme.global.name.value).toBe('madriguera')
+    expect(vuetify.theme.global.name.value).toBe('editorial-bento')
   })
 })

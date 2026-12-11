@@ -19,7 +19,7 @@ const ENTREGABLES = {
   'logo-compacto.svg': 'Versión compacta',
   'favicon.svg': 'Icono / favicón',
 }
-const PALETA = ['#2E221C', '#6F5444', '#B07D22', '#D9A79A', '#FFFFFF', '#F1ECE4', 'NONE', 'CURRENTCOLOR']
+const PALETA = ['#2E221C', '#6F5444', '#B07D22', '#D9A79A', '#FFFFFF', '#F1ECE4', '#F8F7F4', 'NONE', 'CURRENTCOLOR']
 
 function colores(svg) {
   return [...svg.matchAll(/(?:fill|stroke)="([^"]+)"/g)].map((m) => m[1].toUpperCase())
@@ -67,7 +67,7 @@ describe('T-VIS-020…025 entregables existen y siguen la dirección del brief',
 
   it('T-VIS-025: variante sobre fondo claro y transparente', () => {
     expect(existsSync(resolve(MARCA, 'logo-horizontal-fondo-claro.svg'))).toBe(true)
-    expect(leer('logo-horizontal-fondo-claro.svg')).toMatch(/<rect[^>]+fill="#F1ECE4"/)
+    expect(leer('logo-horizontal-fondo-claro.svg')).toMatch(/<rect[^>]+fill="#F8F7F4"/) // fase 7: fondo marfil
     expect(leer('logo-horizontal.svg')).not.toMatch(/<rect[^>]+width="100%"/) // transparente: sin fondo
   })
 })

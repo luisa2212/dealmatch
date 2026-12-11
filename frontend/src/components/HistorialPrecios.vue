@@ -55,7 +55,7 @@ import { formatPrecio, formatConsultado, formatFechaCorta } from '@/services/for
 const props = defineProps({ registros: { type: Array, default: () => [] }, abierto: Boolean })
 const W = 720, H = 260, M = 32, MI = 80 // MI: margen izquierdo para las etiquetas de precio
 const MAX_SERIES = 8 // propuesta: más series no se distinguen; todas siguen en la tabla
-const COLORES = ['#24694A', '#1E5785', '#7A5410', '#6F5444', '#2E221C'] // DESIGN.md §3.4
+const COLORES = ['#146C43', '#1E4E8C', '#B45309', '#57534E', '#161917'] // Editorial Bento §2 (≥ 3:1 sobre blanco)
 const FORMAS = [
   'M0,-5a5,5 0 1,0 0.01,0z', 'M-4.5,-4.5h9v9h-9z', 'M0,-6L5.5,4.5h-11z', 'M0,-6L6,0L0,6L-6,0z',
   'M-5,-1.5h3.5v-3.5h3v3.5h3.5v3h-3.5v3.5h-3v-3.5h-3.5z',

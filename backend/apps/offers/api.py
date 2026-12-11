@@ -18,6 +18,15 @@ class RecentOffersView(APIView):
                       match__product__category__is_active=True)
               .select_related("store", "match__product")
               .order_by("-last_checked_at", "-id")[:limite])
-        filas = [{**offer_summary(o), "product": {"id": o.match.product_id, "name": o.match.product.name}}
-                 for o in qs]
+        # Fase 7 (T-EB-103): miniatura y Mejor precio decidido por el backend (mismo servicio que el detalle).
+        from apps.comparison.service import compare
+        mejores = {}
+        filas = []
+        for o in qs:
+            p = o.match.product
+            if p.pk not in mejores:
+                mejores[p.pk] = compare(p)["best_offer_id"]
+            img = p.images.first()
+            filas.append({**offer_summary(o), "is_best_price": mejores[p.pk] == o.pk,
+                          "product": {"id": p.pk, "name": p.name, "image": img.url if img else None}})
         return Response({"results": filas})
