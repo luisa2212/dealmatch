@@ -26,15 +26,30 @@
       <EstadoVista :cargando="cats.cargando.value" :error="cats.error.value" :esqueletos="0" @reintentar="cats.cargar()">
         <nav aria-label="Categorías">
           <div class="bento">
-            <RouterLink v-for="c in categoriasBento" :key="c.id" :to="`/categoria/${c.id}`"
-                        class="bento-bloque" :class="{ 'bento-grande': GRANDES.has(c.slug) }">
-              <IconoCategoria :slug="c.slug" />
-              <span class="bento-titulo">{{ c.name }}</span>
-              <span v-if="c.product_count != null" class="bento-dato">
-                <span>{{ plural(c.product_count, 'producto', 'productos') }}</span>
-                <span>{{ plural(c.offer_count, 'precio comparado', 'precios comparados') }}</span>
-              </span>
-            </RouterLink>
+            <template v-for="(c, i) in categoriasBento" :key="c.id">
+              <EscenarioTopo v-if="i === 1" :activa="activa" :categorias="categoriasBento" />
+              <RouterLink :to="`/categoria/${c.id}`" class="bento-bloque"
+                          @mouseenter="activa = c" @mouseleave="activa = null" @focus="activa = c" @blur="activa = null">
+                <span class="bento-cabeza">
+                  <span>
+                    <span class="bento-titulo">{{ c.name }}</span>
+                    <span v-if="c.product_count != null" class="bento-dato">
+                      {{ plural(c.product_count, 'producto', 'productos') }} · {{ plural(c.offer_count, 'precio', 'precios') }}
+                    </span>
+                  </span>
+                  <span class="bento-flecha" aria-hidden="true">→</span>
+                </span>
+                <span class="bento-pie">
+                  <ul v-if="c.preview?.length" class="bento-miniaturas">
+                    <li v-for="m in c.preview.slice(0, 3)" :key="m.id" class="bento-miniatura">
+                      <img :src="m.image" :alt="m.name" loading="lazy" width="58" height="58" />
+                    </li>
+                  </ul>
+                  <span v-if="c.min_price != null" class="bento-desde">Desde {{ formatPrecio(c.min_price, c.currency) }}</span>
+                </span>
+              </RouterLink>
+            </template>
+            <EscenarioTopo v-if="categoriasBento.length === 1" :activa="activa" :categorias="categoriasBento" />
           </div>
         </nav>
       </EstadoVista>
@@ -69,7 +84,7 @@ import Buscador from '@/components/Buscador.vue'
 import Mascota from '@/components/Mascota.vue'
 import EstadoVista from '@/components/EstadoVista.vue'
 import ImagenProducto from '@/components/ImagenProducto.vue'
-import IconoCategoria from '@/components/IconoCategoria.vue'
+import EscenarioTopo from '@/components/EscenarioTopo.vue'
 import PastillaAhorro from '@/components/PastillaAhorro.vue'
 import { api } from '@/services/api'
 import { usarCarga } from '@/services/usarCarga'
@@ -77,15 +92,17 @@ import { formatPrecio, formatConsultado } from '@/services/formato'
 
 // Búsquedas que devuelven resultados con la captura actual de Panamá (propuesta, ajustable).
 const RAPIDAS = ['Televisor', 'Tylenol', 'Essence', 'Hisense']
-// Las más buscadas reciben más espacio en el bento (Editorial Bento §4).
-const GRANDES = new Set(['supermercado', 'electronicos'])
+// Orden fijo del bento 3×2: el escenario del topo ocupa la celda 2 (fase 8).
+const ORDEN = ['electronicos', 'supermercado', 'hogar', 'maquillaje', 'medicamentos']
+const activa = ref(null)
 const enfocado = ref(false)
 const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`
 const cats = usarCarga(api.categorias)
 const rec = usarCarga(api.recientes)
 const categoriasBento = computed(() => {
   const l = cats.datos.value?.results ?? []
-  return [...l.filter((c) => GRANDES.has(c.slug)), ...l.filter((c) => !GRANDES.has(c.slug))]
+  const pos = (c) => (ORDEN.indexOf(c.slug) + 1 || ORDEN.length + 1)
+  return [...l].sort((a, b) => pos(a) - pos(b))
 })
 const recientesConFecha = computed(() => (rec.datos.value?.results ?? []).filter((o) => o.checked_at && o.price != null && o.product))
 onMounted(() => { cats.cargar(); rec.cargar() })
