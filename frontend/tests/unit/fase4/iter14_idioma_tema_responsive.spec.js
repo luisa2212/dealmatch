@@ -14,7 +14,7 @@ describe('Idioma y tema', () => {
     expect(readFileSync(join(raiz, 'index.html'), 'utf8')).toMatch(/<html lang="es">/)
   })
   it('T-RSP-009 un único tema claro, sin selector de modo oscuro', () => {
-    expect(Object.keys(vuetify.theme.themes.value)).toContain('madriguera')
+    expect(Object.keys(vuetify.theme.themes.value)).toContain('editorial-bento')
     expect(vuetify.theme.current.value.dark).toBe(false)
     const fuente = archivos(join(raiz, 'src')).filter((f) => /\.(vue|js)$/.test(f)).map((f) => readFileSync(f, 'utf8')).join('\n')
     expect(fuente).not.toMatch(/modo oscuro|toggleTheme|theme\.global\.name\.value\s*=/i)
