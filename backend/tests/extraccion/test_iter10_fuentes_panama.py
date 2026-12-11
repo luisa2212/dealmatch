@@ -211,3 +211,10 @@ def test_capturar_web_curado_respeta_robots_y_agente(tmp_path):
     o = Offer.objects.get()
     assert (o.current_price, o.source, o.match.product.name, o.match.status) == (
         Decimal("4.79"), "scraping", "Labial 8H Matte 01", "approved")
+
+
+def test_microdatos_sin_bloque_offer_como_magento():
+    """Estructura real de Aliss: meta itemprop=price sin itemscope Offer, nombre en un span."""
+    r = MicrodataHtmlExtractor("Tienda M").parse((FIX / "pagina_magento.html").read_text(), checked_at=CUANDO)
+    l = r.listings[0]
+    assert (l.title, l.price, l.currency) == ("8H Matte Liquid Lipstick 01", Decimal("4.79"), "USD")
