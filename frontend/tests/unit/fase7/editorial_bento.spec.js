@@ -73,23 +73,8 @@ describe('§4 Componentes', () => {
     expect(chips.length).toBeGreaterThanOrEqual(3); expect(chips.length).toBeLessThanOrEqual(4)
     expect(chips[0].attributes('href')).toMatch(/^\/buscar\?q=/)
   })
-  it('T-EB-022 categorías en bento: Supermercado y Electrónicos ocupan bloques grandes', async () => {
-    mockApi(base()); const { w } = await montarEn('/')
-    const bento = w.find('nav[aria-label="Categorías"] .bento')
-    expect(bento.exists()).toBe(true)
-    expect(bento.find('a[href="/categoria/9"]').classes()).toContain('bento-grande')
-    expect(bento.find('a[href="/categoria/6"]').classes()).not.toContain('bento-grande')
-    expect(css()).toMatch(/\.bento-bloque\s*\{[^}]*border-radius:\s*(16|18|20)px/)
-  })
-  it('T-EB-023 cada bloque bento tiene título serif, ícono y un dato útil real (de la API)', async () => {
-    mockApi(base()); const { w } = await montarEn('/')
-    const b = w.find('a[href="/categoria/6"]')
-    expect(b.find('.bento-titulo').text()).toBe('Medicamentos')
-    expect(b.find('svg.bento-icono').exists()).toBe(true)
-    expect(b.text()).toContain('25 productos')
-    expect(b.text()).toContain('120 precios comparados')
-    expect(b.text()).not.toMatch(/hoy/) // captura única: no se dice "hoy"
-  })
+  // T-EB-022 y T-EB-023 quedan sustituidas por la fase 8 (tests/unit/fase8/bento_topo.spec.js):
+  // el cliente cambió el bento a 3×2 con escenario del topo y sin íconos (T-EB-101…109).
   it('T-EB-024 ofertas recientes en tarjetas horizontales con miniatura, tienda, fecha y precio', async () => {
     mockApi(base()); const { w } = await montarEn('/')
     const t = w.findAll('[data-testid="oferta-reciente"]')
