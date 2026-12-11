@@ -116,6 +116,7 @@ class _Microdatos(HTMLParser):
         self.og, self.offer, self._en_offer, self._prof = {}, {}, False, 0
         self.h1 = None
         self._en_h1 = False
+        self.suelto = {}
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -125,9 +126,13 @@ class _Microdatos(HTMLParser):
             self._en_offer, self._prof, self.offer["_visto"] = True, 0, True
         elif self._en_offer and tag not in ("meta", "link", "img", "br", "input"):
             self._prof += 1
-        if self._en_offer and a.get("itemprop") in ("price", "priceCurrency", "availability"):
-            self.offer.setdefault(a["itemprop"], a.get("content") or a.get("href") or "")
-        if tag == "h1" and a.get("itemprop") == "name":
+        if a.get("itemprop") in ("price", "priceCurrency", "availability"):
+            # Con bloque Offer se toma el suyo; sin él (p. ej. Magento), el primero de la página.
+            if self._en_offer or not self.offer.get("_visto"):
+                self.suelto.setdefault(a["itemprop"], a.get("content") or a.get("href") or "")
+            if self._en_offer:
+                self.offer.setdefault(a["itemprop"], a.get("content") or a.get("href") or "")
+        if a.get("itemprop") == "name" and self.h1 is None and tag in ("h1", "span"):
             self._en_h1, self.h1 = True, ""
 
     def handle_endtag(self, tag):
@@ -136,7 +141,7 @@ class _Microdatos(HTMLParser):
                 self._en_offer = False
             else:
                 self._prof -= 1
-        if tag == "h1":
+        if tag in ("h1", "span"):
             self._en_h1 = False
 
     def handle_data(self, data):
@@ -156,7 +161,8 @@ class MicrodataHtmlExtractor(Extractor):
         import html as _html
         lector = _Microdatos()
         lector.feed(html or "")
-        o, og = lector.offer, lector.og
+        og = lector.og
+        o = lector.offer if lector.offer.get("price") else lector.suelto
         if not o.get("price"):
             raise UnrecognizedStructure(f"{self.store_name}: la página no publica un precio en microdatos")
         try:
