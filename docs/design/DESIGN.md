@@ -555,3 +555,19 @@ Accesorio quitado al final (regla de Chanel): textura de papel en el fondo. El b
 | DS-01 (nueva) | Aprobar el tema "Madriguera" frente a un tema del catálogo | §2–§3 |
 | DS-02 (nueva) | Aprobar Literata + Source Sans 3 (licencias OFL, autoalojadas) | §4 |
 | DS-03 (nueva) | Rosado de hocico `#D9A79A` para la ilustración de la mascota | §7 |
+
+## Revisión v2 (fase 6, rediseño tras primera revisión visual)
+
+Revisión hecha con la skill de diseño de Anthropic sobre la demo real de Panamá.
+
+| Problema encontrado | Cambio |
+|---|---|
+| Literata y Source Sans 3 nunca se cargaban: todo salía en la serif del sistema (Times) | Fuentes variables empaquetadas con `@fontsource-variable`, sin CDN (T-DS-009) |
+| Categorías como chips sueltos, sin jerarquía | Lista de enlaces "túneles" con separadores de tinta (T-DS-010) |
+| Ofertas recientes como tarjetas genéricas repetidas | Libreta: filas con producto, tienda, precio tabular y fecha (T-DS-011) |
+| La comparativa no decía cuánto se ahorra | Cada oferta no ganadora indica "$X por encima de la oferta más baja", solo si es comparable (T-DS-012). Se evita la frase "mejor precio" para que nada compita con la etiqueta única de la lente |
+| El nombre del producto quedaba debajo de la imagen | El encabezado (nombre, marca/modelo, precio más bajo) abre la página (T-DS-013) |
+| Las cifras del eje del historial se montaban sobre las líneas | Margen izquierdo reservado para el eje (T-DS-014) |
+| En móvil el buscador del encabezado tocaba los bordes | Relleno lateral de 16 px en el encabezado |
+
+Ritmo: escala 8 px; superficies Papel sobre Tierra con borde de 1 px Tinta al 12 %; sombras eliminadas salvo el foco.

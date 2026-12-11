@@ -10,8 +10,10 @@
           <span class="oferta-tienda">
             <img v-if="o.store.logo_url" :src="o.store.logo_url" alt="" width="24" height="24" />{{ o.store.name }}
           </span>
+          <span class="libreta-guia" aria-hidden="true" />
           <span class="t-precio">{{ formatPrecio(o.price, o.currency) ?? 'Precio no disponible' }}</span>
         </div>
+        <p v-if="diferencia(o)" class="oferta-diferencia">{{ diferencia(o) }}</p>
         <p v-if="o.shipping_cost !== null && o.shipping_cost !== undefined" class="t-meta">
           {{ Number(o.shipping_cost) === 0 ? 'Envío gratis según la tienda' : `Envío ${formatPrecio(o.shipping_cost, o.currency)}` }}
         </p>
@@ -40,5 +42,15 @@ import { formatPrecio, formatConsultado, textoDisponibilidad, contarTiendas } fr
 
 const props = defineProps({ comparacion: { type: Object, required: true } })
 const subtitulo = computed(() => `${contarTiendas(props.comparacion.offers.length)}, ordenadas por precio`)
+// La interfaz no elige el Mejor precio: solo resta contra la oferta que marcó el backend (T-FE-064).
+const mejor = computed(() => props.comparacion.offers.find((o) => o.is_best_price) ?? null)
+const total = (o) => Number(o.comparable_total ?? o.price)
+function diferencia(o) {
+  const m = mejor.value
+  if (!m || o.is_best_price || o.comparable === false || m.currency !== o.currency) return null
+  const d = total(o) - total(m)
+  if (!Number.isFinite(d) || d <= 0) return null
+  return `${formatPrecio(d.toFixed(2), o.currency)} por encima de la oferta más baja`
+}
 const hayDataset = computed(() => props.comparacion.offers.some((o) => o.source === 'dataset'))
 </script>

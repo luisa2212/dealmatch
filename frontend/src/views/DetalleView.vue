@@ -6,6 +6,15 @@
         <RouterLink to="/">Inicio</RouterLink> /
         <RouterLink v-if="p.category" :to="`/categoria/${p.category.id}`">{{ p.category.name }}</RouterLink>
       </nav>
+      <header class="detalle-cabecera">
+        <h1 class="t-h1">{{ p.name }}</h1>
+        <p v-if="marcaModelo" class="t-meta">{{ marcaModelo }}</p>
+        <p v-if="mejor" class="resumen-mejor">
+          <LenteMejorPrecio etiqueta="Mejor precio" :tamano="26" />
+          <span class="t-precio-xl">{{ formatPrecio(mejor.price, mejor.currency) }}</span>
+          <span class="resumen-tienda">en {{ mejor.store.name }}</span>
+        </p>
+      </header>
       <div class="detalle-columnas">
         <div class="detalle-info">
           <div class="detalle-imagen"><ImagenProducto :src="imagenActual" :alt="p.name" /></div>
@@ -13,13 +22,6 @@
             <button v-for="(img, i) in p.images" :key="img" type="button" :aria-label="`Ver imagen ${i + 1} de ${p.images.length}`"
                     :aria-pressed="i === imagen ? 'true' : 'false'" @click="imagen = i"><img :src="img" alt="" /></button>
           </div>
-          <h1 class="t-h1">{{ p.name }}</h1>
-          <p v-if="marcaModelo" class="t-meta">{{ marcaModelo }}</p>
-          <p v-if="mejor" class="resumen-mejor">
-            <LenteMejorPrecio etiqueta="Mejor precio" />
-            <span class="t-precio-xl">{{ formatPrecio(mejor.price, mejor.currency) }}</span>
-            <span class="t-meta">en {{ mejor.store.name }}</span>
-          </p>
           <BotonFavorito :id="p.id" con-texto />
           <p v-if="p.description" class="descripcion">{{ p.description }}</p>
           <section aria-labelledby="specs" class="especificaciones">
