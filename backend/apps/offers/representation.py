@@ -21,4 +21,5 @@ def offer_summary(offer) -> dict:
         "availability_source": "tienda" if offer.availability != "unknown" else None,
         "checked_at": offer.last_checked_at.isoformat() if tiene_fecha else None,
         "is_current": offer.is_current(),
+        "source": offer.source,
     }

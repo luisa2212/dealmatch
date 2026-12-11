@@ -306,3 +306,10 @@ def test_T_API_013_404_de_api_es_json_incluso_con_debug(api, settings):
     r = api.get("/api/favorites/")
     assert r.status_code == 404
     sin_detalles_tecnicos(r)
+
+
+def test_D16_oferta_expone_su_origen_para_que_la_interfaz_no_llame_tienda_a_un_dataset(api):
+    p1, _ = escenario_p1()
+    d = detalle(api, p1)
+    for o in d["comparison"]["offers"]:
+        assert o["source"] in {"scraping", "dataset"}

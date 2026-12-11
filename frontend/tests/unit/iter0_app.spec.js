@@ -4,12 +4,13 @@ import { mount } from '@vue/test-utils'
 import App from '@/App.vue'
 import { vuetify } from '@/plugins/vuetify'
 import { router } from '@/router'
+import { createPinia } from 'pinia'
 
 describe('Iteración 0 — esqueleto frontend', () => {
   it('monta App con Vuetify y router', async () => {
     router.push('/')
     await router.isReady()
-    const wrapper = mount(App, { global: { plugins: [vuetify, router] } })
+    const wrapper = mount(App, { global: { plugins: [vuetify, router, createPinia()] } })
     expect(wrapper.find('.v-application').exists()).toBe(true)
   })
 
