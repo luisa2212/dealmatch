@@ -4,6 +4,7 @@ y shopify (ficha pública .js). Toda solicitud web pasa por PoliteClient (RNF-10
 import dataclasses
 import urllib.error
 import urllib.request
+from urllib.parse import quote, urlsplit, urlunsplit
 from pathlib import Path
 
 from django.utils import timezone
@@ -15,8 +16,13 @@ from .politeness import PoliteClient, Response, StopStore
 from .shopify import ShopifyProductExtractor, product_json_url
 
 
+def _seguro(url):
+    p = urlsplit(url)
+    return urlunsplit((p.scheme, p.netloc, quote(p.path, safe="/%"), quote(p.query, safe="=&%"), ""))
+
+
 def urllib_transport(url, headers):
-    req = urllib.request.Request(url, headers=headers)
+    req = urllib.request.Request(_seguro(url), headers=headers)
     try:
         with urllib.request.urlopen(req, timeout=40) as r:
             return Response(status=r.status, text=r.read().decode("utf-8", errors="replace"))
