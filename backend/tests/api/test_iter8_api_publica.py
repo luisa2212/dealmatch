@@ -95,7 +95,7 @@ def test_T_API_003_solo_categorias_activas_con_id_nombre_slug(api):
     filas = r.json()["results"]
     nombres = {c["name"] for c in filas}
     assert "Hogar y muebles" not in nombres and len(filas) == 4
-    assert all(set(c) == {"id", "name", "slug", "product_count", "offer_count"} for c in filas)  # fase 7 añade conteos
+    assert all(set(c) == {"id", "name", "slug", "product_count", "offer_count", "preview", "min_price", "currency", "max_savings_pct"} for c in filas)  # fase 7 conteos, fase 8 bento
     tec = next(c for c in filas if c["name"] == "Tecnología y electrónica")
     assert tec["slug"] == "tecnologia-y-electronica"
 

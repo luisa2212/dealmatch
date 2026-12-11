@@ -1,5 +1,6 @@
 """API pública de catálogo: categorías, búsqueda, exploración y detalle (RF-01…RF-08, RF-18).
 Solo lectura; solo consulta la base de datos (RNF-05)."""
+from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.utils.text import slugify
 from rest_framework.views import APIView
@@ -43,11 +44,40 @@ def _conteos():
     return prods, ofs
 
 
+def _resumen_bento(cat) -> dict:
+    """Fase 8 (T-EB-110..113): miniaturas, precio de entrada y ahorro máximo reales.
+    Todo sale de compare()/card_summary(), igual que la tarjeta y el detalle."""
+    from decimal import Decimal
+    from apps.comparison.service import card_summary, compare
+    productos = (Product.objects.filter(category=cat, is_active=True,
+                                        matches__status="approved").distinct()
+                 .prefetch_related("images").order_by("id"))
+    preview, minimo, ahorro = [], None, None
+    for p in productos:
+        tarjeta = card_summary(p)
+        if tarjeta["min_price"] is None:
+            continue
+        precio = Decimal(tarjeta["min_price"])
+        minimo = precio if minimo is None or precio < minimo else minimo
+        totales = [Decimal(o["comparable_total"]) for o in compare(p)["offers"] if o["comparable"]]
+        if len(totales) > 1 and min(totales) > 0:
+            pct = (max(totales) - min(totales)) / max(totales) * 100
+            ahorro = pct if ahorro is None or pct > ahorro else ahorro
+        img = next(iter(p.images.all()), None)
+        if img and len(preview) < 3:
+            preview.append({"id": p.pk, "name": p.name, "image": img.url})
+    from decimal import ROUND_HALF_UP
+    return {"preview": preview, "min_price": f"{minimo:.2f}" if minimo is not None else None,
+            "currency": settings.BASE_CURRENCY,
+            "max_savings_pct": int(ahorro.quantize(Decimal("1"), ROUND_HALF_UP)) if ahorro is not None else None}
+
+
 class CategoryListView(APIView):
     def get(self, request):
         prods, ofs = _conteos()
         filas = [{"id": c.pk, "name": c.name, "slug": slugify(c.name),
-                  "product_count": prods.get(c.pk, 0), "offer_count": ofs.get(c.pk, 0)}
+                  "product_count": prods.get(c.pk, 0), "offer_count": ofs.get(c.pk, 0),
+                  **_resumen_bento(c)}
                  for c in Category.objects.active()]
         return Response({"results": filas})
 
