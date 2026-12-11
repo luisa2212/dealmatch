@@ -17,6 +17,7 @@
     "datos:capturar": "sh scripts/datos.sh capturar",
     "datos:exportar": "sh scripts/datos.sh exportar",
     "docker:datos": "DOCKER=1 sh scripts/datos.sh cargar",
-    "docker:programado": "docker compose --profile programado up --build"
+    "docker:programado": "docker compose --profile programado up --build",
+    "test:e2e": "sh scripts/test-e2e.sh"
   }
 }

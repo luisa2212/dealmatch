@@ -40,3 +40,4 @@ coverage.xml
 .nox/
 .mypy_cache/
 .ruff_cache/
+e2e.sqlite3
