@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img"><title>DealMatch</title>
+  <g id="cara" stroke-linecap="round">
+    <path d="M16 2 C26 2 31 10 31 19 C31 27 24 31 16 31 C8 31 1 27 1 19 C1 10 6 2 16 2 Z" fill="#6F5444" stroke="#2E221C" stroke-width="1.4"/>
+    <g id="lentes"><circle cx="10" cy="14" r="6" fill="#FFFFFF" stroke="#B07D22" stroke-width="2"/><circle cx="22" cy="14" r="6" fill="#FFFFFF" stroke="#B07D22" stroke-width="2"/>
+    <circle cx="10.5" cy="15" r="2" fill="#2E221C"/><circle cx="21.5" cy="15" r="2" fill="#2E221C"/></g>
+    <ellipse cx="16" cy="23.5" rx="4.2" ry="3.2" fill="#D9A79A" stroke="#2E221C" stroke-width="1.2"/>
+  </g>
+</svg>

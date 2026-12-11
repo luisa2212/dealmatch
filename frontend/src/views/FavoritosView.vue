@@ -5,7 +5,7 @@
     <p class="t-meta">Se guardan en este navegador.</p>
     <p v-if="favoritos.aviso" class="nota" role="status">{{ favoritos.aviso }}</p>
     <div v-if="!favoritos.total" class="estado-vacio">
-      <Mascota class="mascota-vacio" />
+      <Mascota mono class="mascota-vacio" />
       <p>Aún no tienes favoritos. Guarda productos con el corazón para verlos aquí.</p>
       <RouterLink to="/#categorias" class="btn btn-secundario">Explorar categorías</RouterLink>
     </div>
