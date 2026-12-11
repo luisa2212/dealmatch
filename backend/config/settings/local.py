@@ -23,3 +23,10 @@ CELERY_TASK_ALWAYS_EAGER = True
 CELERY_TASK_EAGER_PROPAGATES = True
 CELERY_BROKER_URL = "memory://"
 CELERY_RESULT_BACKEND = "cache+memory://"
+
+# Acceso administrativo en desarrollo (PROPUESTA): sin credenciales de Google se usa el verificador
+# de desarrollo (pide solo el correo y se niega a funcionar con DEBUG apagado).
+if not GOOGLE_OAUTH_CLIENT_ID:  # noqa: F405
+    ADMIN_IDENTITY_VERIFIER = env("ADMIN_IDENTITY_VERIFIER", "common.auth.identidad.VerificadorDesarrollo")
+if not ADMIN_ALLOWED_EMAILS:  # noqa: F405
+    ADMIN_ALLOWED_EMAILS = ["admin@dealmatch.local"]

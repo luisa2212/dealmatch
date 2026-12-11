@@ -27,6 +27,8 @@ class Store(models.Model):
 
     class Meta:
         ordering = ["name"]
+        verbose_name = "tienda"
+        verbose_name_plural = "Tiendas"
 
     def can_be_collected(self) -> bool:
         return self.is_active and self.extraction_allowed

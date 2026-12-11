@@ -6,7 +6,7 @@ from config.env import env, env_bool, env_list
 BASE_DIR = Path(__file__).resolve().parents[2]
 
 DJANGO_APPS = [
-    "django.contrib.admin",
+    "common.apps.DealMatchAdminConfig",  # admin con acceso Google + lista de correos
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
@@ -39,7 +39,7 @@ WSGI_APPLICATION = "config.wsgi.application"
 
 TEMPLATES = [{
     "BACKEND": "django.template.backends.django.DjangoTemplates",
-    "DIRS": [],
+    "DIRS": [BASE_DIR / "templates"],
     "APP_DIRS": True,
     "OPTIONS": {"context_processors": [
         "django.template.context_processors.request",
@@ -90,3 +90,9 @@ EXTRACTION_SCHEDULE_ENABLED = env_bool("EXTRACTION_SCHEDULE_ENABLED", False)
 EXTRACTION_SCHEDULE_HOURS = int(env("EXTRACTION_SCHEDULE_HOURS", "24") or 24)  # D-01: solo si se activa
 EXTRACTION_USER_AGENT = env("EXTRACTION_USER_AGENT", "DealMatchBot/0.1 (+demo academica)")
 CAPTURE_SNAPSHOT_PATH = BASE_DIR / "capture" / "snapshot.json"
+
+# --- Acceso administrativo (USER_FLOWS §7, RNF-08). D-06: mecanismo PROPUESTO, lista exacta de correos. ---
+GOOGLE_OAUTH_CLIENT_ID = env("GOOGLE_OAUTH_CLIENT_ID")
+ADMIN_ALLOWED_EMAILS = [e.lower() for e in env_list("ADMIN_ALLOWED_EMAILS")]  # vacía = nadie entra
+ADMIN_IDENTITY_VERIFIER = env("ADMIN_IDENTITY_VERIFIER", "common.auth.identidad.VerificadorGoogle")
+LOGIN_URL = "/admin/login/"

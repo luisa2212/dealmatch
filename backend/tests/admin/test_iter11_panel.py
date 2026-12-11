@@ -104,7 +104,10 @@ def test_T_ADM_007_reasignar_coincidencia(admin):
 
 
 def test_T_ADM_008_ofertas_filtrables_por_tienda_producto_y_coincidencia(admin):
+    from tests.dominio.fixtures import asociar, oferta
     escenario_p1()
+    # Django solo muestra un filtro si hay más de una opción: un segundo producto con oferta.
+    asociar(oferta(Store.objects.get(name="Tienda A"), "35.00", title="Licuadora Y 600 W"), producto("Licuadora Y 600 W"))
     html = admin.get("/admin/offers/offer/").content.decode()
     for f in ("store__id__exact", "match__status__exact", "match__product"):
         assert f in html
