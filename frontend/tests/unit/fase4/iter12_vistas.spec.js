@@ -1,5 +1,5 @@
 // Iteración 12 — vistas: Inicio, Resultados, Categoría, Detalle y estados (UI §2–§8; FLUJO-1, FLUJO-2).
-import { describe, it, expect, beforeEach } from 'vitest'
+import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { mockApi, ok, montarEn, flushPromises } from './helpers'
 import { categorias, tarjeta, pagina, detalle, historial, recientes, oferta } from './fixtures'
 
@@ -48,8 +48,7 @@ describe('Inicio (UI §2)', () => {
     const { w, router } = await montarEn('/')
     await w.find('input[type="search"]').setValue('jbl')
     await w.find('form[role="search"]').trigger('submit')
-    await flushPromises()
-    expect(router.currentRoute.value.path).toBe('/buscar')
+    await vi.waitFor(() => expect(router.currentRoute.value.path).toBe('/buscar'))
     expect(router.currentRoute.value.query.q).toBe('jbl')
   })
 })

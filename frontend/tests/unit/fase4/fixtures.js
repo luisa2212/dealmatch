@@ -29,7 +29,7 @@ export const detalle = (extra = {}) => ({
   id: 63, name: 'Bocina JBL Party Box 130', brand: 'JBL', model: 'JBLPB130BLKAM',
   category: { id: 9, name: 'Electrónicos' }, description: 'Bocina portátil de 200 W.',
   description_available: true, images: ['https://cdn.example/jbl.jpg'], images_available: true,
-  specifications: [{ name: 'Potencia', value: '200 W' }], specifications_available: true,
+  specifications: [{ key: 'Potencia', value: '200 W' }], specifications_available: true,
   variant_attributes: {}, status: 'activo',
   comparison: {
     product_id: 63, currency: 'USD', basis: 'precio_publicado', charges_may_not_be_included: true,
