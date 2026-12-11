@@ -38,3 +38,30 @@ def test_variante_inexistente_falla_tipado():
     ext = ShopifyProductExtractor("Arrocha", base_url="https://www.arrocha.com")
     with pytest.raises(UnrecognizedStructure):
         ext.parse((FIX / "shopify_variantes.js").read_text(), handle="x", variant=99, checked_at=CUANDO)
+
+
+def test_transporte_codifica_urls_con_caracteres_no_ascii():
+    from unittest import mock
+
+    from apps.extraction import collect
+    vistas = []
+
+    class R:
+        status = 200
+
+        def read(self):
+            return b"{}"
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    def abrir(req, timeout):
+        vistas.append(req.full_url)
+        return R()
+
+    with mock.patch("urllib.request.urlopen", side_effect=abrir):
+        collect.urllib_transport("https://t.example/products/tv-ƒ-55\".js", {"User-Agent": "x"})
+    assert vistas == ["https://t.example/products/tv-%C6%92-55%22.js"]
