@@ -581,3 +581,10 @@ Fuente: `docs/design/SISTEMA_EDITORIAL_BENTO.md` (especificación entregada por 
 - Ofertas recientes con miniatura y pastilla "Mejor precio" SOLO cuando el backend la marca (`is_best_price`).
 - Reglas intactas: la interfaz nunca decide el Mejor precio; fechas visibles; no se inventan puntos de historial.
 - Pruebas: T-EB-101…104 (backend) y suite `frontend/tests/unit/fase7`.
+
+## Revisión v4 (fase 8): bento 3×2 con escenario del topo
+Fuente: `docs/design/BENTO_ESCENARIO_TOPO.md` (texto del cliente) y las 5 ilustraciones del topo en `frontend/public/topo/`.
+- Cuadrícula 3×2 sin huecos: Electrónicos · **escenario** · Supermercado / Hogar · Maquillaje · Medicamentos. En móvil, una columna con el escenario arriba.
+- Escenario central: en reposo, el topo con la lupa y el total real de precios. Al pasar el cursor o enfocar una categoría, aparece su ilustración y "Ahorra hasta N % comparando tiendas", calculado en el backend (T-EB-112). Si no hay ahorro calculable, no se muestra un porcentaje.
+- Cada tarjeta: nombre, conteos, hasta 3 miniaturas reales del producto y "Desde $X" (precio de entrada real, T-EB-111). Sin imágenes, no se inventan miniaturas (Medicamentos y Supermercado vienen de datasets sin foto).
+- Movimiento reducido: sin animación si el usuario lo pide.

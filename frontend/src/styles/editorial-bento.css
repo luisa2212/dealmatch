@@ -106,19 +106,48 @@ p { margin: 0; }
 .bloque > .t-h2 { margin-bottom: 20px; }
 .bloque-bajada { margin: -14px 0 20px; }
 
-/* Categorías en bento: cuadrícula asimétrica; las más buscadas reciben más espacio */
-.bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: minmax(150px, auto); gap: 16px; }
-.bento-bloque { grid-column: span 2; }
-.bento-bloque { display: flex; flex-direction: column; gap: 6px; padding: 22px; box-sizing: border-box;
-  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 18px;
-  color: var(--color-text); text-decoration: none; transition: border-color .15s ease, box-shadow .15s ease; }
-.bento-bloque:hover { border-color: var(--color-primary); box-shadow: var(--sombra-elevada); }
-.bento-icono { color: var(--color-primary); margin-bottom: auto; }
-.bento-titulo { font: 600 26px/1.15 var(--font-display); letter-spacing: -0.01em; padding-top: 18px; }
-.bento-dato { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 14px; color: var(--color-muted); font-variant-numeric: tabular-nums; }
-.bento-grande { grid-column: span 3; min-height: 200px; }
-.bento-grande .bento-titulo { font-size: 38px; }
-.bento-grande:first-child { background: var(--color-surface-soft); }
+/* Categorías en bento 3×2 sin huecos, con escenario central del topo (fase 8) */
+.bento { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.bento-bloque { display: flex; flex-direction: column; gap: 12px; padding: 20px; box-sizing: border-box; min-height: 210px;
+  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 16px;
+  color: var(--color-text); text-decoration: none; transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
+.bento-bloque:hover, .bento-bloque:focus-visible { border-color: var(--color-primary); box-shadow: var(--sombra-elevada); transform: translateY(-2px); }
+.bento-cabeza { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.bento-titulo { display: block; font: 600 26px/1.15 var(--font-display); letter-spacing: -0.01em; }
+.bento-flecha { font-size: 22px; color: var(--color-primary); transition: transform .18s ease; }
+.bento-bloque:hover .bento-flecha, .bento-bloque:focus-visible .bento-flecha { transform: translateX(4px); }
+.bento-dato { display: block; margin-top: 4px; font-size: 14px; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.bento-pie { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin-top: auto; }
+.bento-miniaturas { display: flex; gap: 8px; list-style: none; padding: 0; margin: 0; }
+.bento-miniatura { width: 58px; height: 58px; border-radius: 10px; border: 1px solid var(--color-border); background: var(--color-surface);
+  display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 4px; box-sizing: border-box; }
+.bento-miniatura img { width: 100%; height: 100%; object-fit: contain; }
+.bento-desde { white-space: nowrap; padding: 6px 12px; border-radius: var(--r-pildora); background: var(--color-success-bg);
+  color: var(--color-success-text); font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; }
+
+/* Escenario del topo: celda central; reacciona al hover/foco de cada categoría */
+.escenario { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  min-height: 210px; padding: 16px 20px; box-sizing: border-box; border-radius: 16px; overflow: hidden; text-align: center;
+  background: radial-gradient(circle at 50% 42%, var(--color-surface) 0 38%, var(--color-surface-soft) 72%);
+  border: 1px solid var(--color-border); }
+.escenario-figura { position: relative; width: 150px; height: 150px; display: flex; align-items: center; justify-content: center; }
+.escenario-figura .mascota, .escenario-topo-img { width: 140px; height: 140px; object-fit: contain; animation: topo-entrar .28s ease both; }
+.escenario-efecto { position: absolute; inset: 0; pointer-events: none; border-radius: 50%; }
+.escenario-texto { font-size: 14px; line-height: 1.4; color: var(--color-text); max-width: 30ch; }
+.escenario-texto strong { font-family: var(--font-display); font-size: 17px; display: block; }
+.escenario[data-estado="electronicos"] .escenario-efecto { border: 2px solid var(--color-primary); opacity: 0; animation: topo-onda 1.6s ease-out infinite; }
+.escenario[data-estado="supermercado"] .escenario-topo-img { animation: topo-deslizar 1.4s ease-in-out infinite; }
+.escenario[data-estado="hogar"] .escenario-efecto { background: radial-gradient(circle, rgba(220, 252, 231, .9), transparent 65%); animation: topo-halo 3s ease-in-out infinite; }
+.escenario[data-estado="maquillaje"] .escenario-efecto { background:
+  radial-gradient(circle at 22% 26%, #fff 0 3px, transparent 4px), radial-gradient(circle at 80% 34%, #fff 0 2px, transparent 3px),
+  radial-gradient(circle at 70% 80%, #fff 0 3px, transparent 4px); animation: topo-destello 1.2s ease-in-out infinite; }
+.escenario[data-estado="medicamentos"] .escenario-efecto { border: 2px solid var(--color-success-text); animation: topo-pulso 1.5s ease-in-out infinite; }
+@keyframes topo-entrar { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes topo-onda { 0% { transform: scale(.7); opacity: .7; } 100% { transform: scale(1.15); opacity: 0; } }
+@keyframes topo-deslizar { 0%, 100% { transform: translateX(-6px); } 50% { transform: translateX(6px); } }
+@keyframes topo-halo { 0%, 100% { opacity: .55; transform: scale(.92); } 50% { opacity: 1; transform: scale(1.02); } }
+@keyframes topo-destello { 0%, 100% { opacity: .2; } 50% { opacity: 1; } }
+@keyframes topo-pulso { 0%, 100% { transform: scale(.88); opacity: .25; } 50% { transform: scale(1); opacity: .8; } }
 
 /* Ofertas recientes: tarjetas horizontales compactas en 2 columnas */
 .recientes { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -265,7 +294,10 @@ p { margin: 0; }
   .detalle-columnas { grid-template-columns: 1fr; }
   .detalle-ofertas { position: static; max-height: none; }
   .hero { grid-template-columns: minmax(0, 1fr) 200px; gap: 32px; }
-  .bento-grande .bento-titulo { font-size: 32px; }
+}
+@media (max-width: 1023px) {
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .escenario { grid-column: 1 / -1; order: -1; min-height: 190px; flex-direction: row; text-align: left; }
 }
 @media (max-width: 760px) { .recientes { grid-template-columns: 1fr; } }
 @media (max-width: 599px) {
@@ -287,12 +319,6 @@ p { margin: 0; }
   .nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--color-surface); flex-direction: column; gap: 0;
     padding: 8px 16px; border-bottom: 1px solid var(--color-border); }
   .nav.abierto { display: flex; }
-  .bento { grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(120px, auto); gap: 12px; }
-  .bento-bloque { grid-column: span 1; padding: 16px; }
-  .bento-grande { grid-column: span 2; min-height: 140px; }
-  .bento-bloque:last-child:nth-child(odd) { grid-column: span 2; }
-  .bento-titulo { font-size: 21px; padding-top: 12px; }
-  .bento-grande .bento-titulo { font-size: 28px; }
   .rejilla { grid-template-columns: 1fr; gap: 12px; }
   .tarjeta-enlace { flex-direction: row; }
   .tarjeta-imagen { width: 112px; aspect-ratio: auto; flex-shrink: 0; padding: 10px; }
@@ -305,8 +331,19 @@ p { margin: 0; }
   .listado, .favoritos { padding-top: 24px; }
 }
 
+@media (max-width: 599px) {
+  .bento { grid-template-columns: 1fr; gap: 12px; }
+  .bento-bloque { min-height: 0; padding: 16px; }
+  .escenario { min-height: 0; padding: 12px 16px; }
+  .escenario-figura { width: 96px; height: 96px; flex-shrink: 0; }
+  .escenario-figura .mascota, .escenario-topo-img { width: 92px; height: 92px; }
+  .bento-titulo { font-size: 22px; }
+  .bento-miniatura { width: 48px; height: 48px; }
+}
+
 /* Movimiento reducido (§6): sin animaciones de la mascota ni transiciones decorativas */
 @media (prefers-reduced-motion: reduce) {
+  .escenario *, .escenario-efecto, .escenario-topo-img { animation: none !important; transition: none !important; }
   .mascota, .mascota [data-parte] { animation: none !important; transition: none !important; }
   .btn, .buscador, .bento-bloque, .tarjeta, .reciente, .chip { transition: none; }
   * { scroll-behavior: auto !important; }

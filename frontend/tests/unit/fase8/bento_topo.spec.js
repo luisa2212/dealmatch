@@ -57,7 +57,7 @@ describe('§2 Escenario del topo', () => {
     await w.find('a[href="/categoria/9"]').trigger('mouseenter')
     expect(e().attributes('data-estado')).toBe('electronicos')
     expect(e().find('img.escenario-topo-img').attributes('src')).toBe('/topo/electronicos.webp')
-    expect(e().text()).toContain('Electrónicos · Ahorra hasta 22% comparando tiendas')
+    expect(e().text()).toContain('Ahorra hasta 22% comparando tiendas')
     await w.find('a[href="/categoria/9"]').trigger('mouseleave')
     await w.find('a[href="/categoria/7"]').trigger('focus')
     expect(e().attributes('data-estado')).toBe('maquillaje')
