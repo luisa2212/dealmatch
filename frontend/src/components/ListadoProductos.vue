@@ -19,7 +19,7 @@
     <EstadoVista :cargando="cargando" :error="error" :vacio="!!datos && !datos.results.length" :esqueletos="8" @reintentar="$emit('reintentar')">
       <template #vacio><slot name="vacio" /></template>
       <div class="rejilla">
-        <TarjetaProducto v-for="p in datos?.results ?? []" :key="p.id" :producto="p" />
+        <TarjetaProducto v-for="p in datos?.results ?? []" :key="p.id" :producto="p" :categoria-slug="categoriaSlug" />
       </div>
       <Paginacion :pagina="datos?.page ?? 1" :paginas="datos?.num_pages ?? 1" @ir="$emit('pagina', $event)" />
     </EstadoVista>
@@ -30,6 +30,6 @@
 import EstadoVista from './EstadoVista.vue'
 import TarjetaProducto from './TarjetaProducto.vue'
 import Paginacion from './Paginacion.vue'
-defineProps({ datos: Object, cargando: Boolean, error: Object, orden: { type: String, default: '' } })
+defineProps({ datos: Object, cargando: Boolean, error: Object, orden: { type: String, default: '' }, categoriaSlug: { type: String, default: '' } })
 defineEmits(['ordenar', 'pagina', 'reintentar'])
 </script>

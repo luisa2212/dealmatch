@@ -3,7 +3,7 @@
 <template>
   <article class="tarjeta" data-testid="tarjeta">
     <RouterLink :to="`/producto/${producto.id}`" class="tarjeta-enlace">
-      <div class="tarjeta-imagen"><ImagenProducto :src="producto.image" :alt="producto.name" /></div>
+      <div class="tarjeta-imagen"><ImagenProducto :src="producto.image" :alt="producto.name" :categoria-slug="producto.category?.slug || categoriaSlug" /></div>
       <div class="tarjeta-cuerpo">
         <p v-if="marcaModelo" class="t-meta tarjeta-marca" data-testid="marca-modelo">{{ marcaModelo }}</p>
         <h3 class="t-h3 dos-lineas">{{ producto.name }}</h3>
@@ -31,7 +31,7 @@ import ImagenProducto from './ImagenProducto.vue'
 import PastillaAhorro from './PastillaAhorro.vue'
 import { formatPrecio, formatConsultado, contarTiendas } from '@/services/formato'
 
-const props = defineProps({ producto: { type: Object, required: true } })
+const props = defineProps({ producto: { type: Object, required: true }, categoriaSlug: { type: String, default: '' } })
 const marcaModelo = computed(() => [props.producto.brand, props.producto.model].filter((x) => x && String(x).trim()).join(', '))
 const precio = computed(() => formatPrecio(props.producto.min_price, props.producto.currency))
 const tiendas = computed(() => contarTiendas(props.producto.store_count))
