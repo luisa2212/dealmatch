@@ -90,12 +90,18 @@ p { margin: 0; }
 .buscador.compacto .btn { min-height: 38px; padding: 0 16px; font-size: 15px; border-radius: 9px; }
 
 /* Hero */
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 48px; align-items: center; padding: 64px 0 56px; }
-.hero-texto { max-width: 680px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: stretch; padding: 48px 0 64px; }
+.hero-texto { max-width: 720px; padding: 16px 0; min-width: 0; }
+.hero-antetitulo { margin-bottom: 24px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--color-primary); }
+.hero .t-display { font-size: clamp(48px, 5.9vw, 76px); line-height: .98; letter-spacing: -.045em; margin-bottom: 24px; }
+.hero .t-display em { color: var(--color-primary); font-weight: 500; }
 .hero-bajada { font: 400 19px/1.55 var(--font-sans); color: var(--color-muted); margin: 0 0 28px; max-width: 36em; }
-.hero-mascota-marco { display: flex; justify-content: center; align-items: flex-end; aspect-ratio: 1 / 1;
-  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 50%; padding: 34px; box-sizing: border-box; }
-.hero-mascota { width: 100%; height: auto; }
+.hero-mascota-marco { display: flex; flex-direction: column; justify-content: space-between; align-items: center; gap: 24px;
+  background: #E9EDE5; border: 1px solid var(--color-border); border-radius: 160px 160px 24px 24px; padding: 42px 28px 20px; box-sizing: border-box; }
+.hero-mascota-etiqueta { text-align: center; font: 500 26px/1.1 var(--font-display); }
+.hero-mascota { width: 220px; max-width: 100%; height: auto; }
+.hero-explorar { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 44px; border-top: 1px solid var(--color-border-strong); color: var(--color-primary); font-size: 13px; font-weight: 700; text-decoration: none; }
+.hero-explorar span { font-size: 24px; }
 .rapidas { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px; margin-top: 18px; }
 .rapidas ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; }
 .chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: var(--r-pildora);
@@ -104,21 +110,28 @@ p { margin: 0; }
 .chip:hover { border-color: var(--color-primary); color: var(--color-primary); background: var(--color-surface); }
 
 .bloque { margin-bottom: 64px; }
+.bloque-cabecera { display: flex; align-items: baseline; justify-content: space-between; gap: 16px 32px; padding-top: 20px; margin-bottom: 24px; border-top: 1px solid var(--color-border-strong); }
+.bloque-cabecera .t-h2 { font-size: 34px; margin: 0; }
+.bloque-cabecera > .t-meta { max-width: 44ch; }
 .bloque > .t-h2 { margin-bottom: 20px; }
 .bloque-bajada { margin: -14px 0 20px; }
 
 /* Categorías en bento 3×2 sin huecos, con escenario central del topo (fase 8) */
 .bento { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.bento-bloque { display: flex; flex-direction: column; gap: 12px; padding: 20px; box-sizing: border-box; min-height: 210px;
-  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 16px;
+.bento-bloque { display: flex; flex-direction: column; gap: 28px; padding: 28px; box-sizing: border-box; min-height: 244px; min-width: 0;
+  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 24px;
   color: var(--color-text); text-decoration: none; transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
 .bento-bloque:hover, .bento-bloque:focus-visible { border-color: var(--color-primary); box-shadow: var(--sombra-elevada); transform: translateY(-2px); }
+.bento-destacado { grid-column: span 2; background: #E9EDE5; }
+.bento-destacado .bento-titulo { font-size: 38px; }
+.bento-destacado .bento-miniatura { width: 80px; height: 80px; }
 .bento-cabeza { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .bento-titulo { display: block; font: 600 26px/1.15 var(--font-display); letter-spacing: -0.01em; }
-.bento-flecha { font-size: 22px; color: var(--color-primary); transition: transform .18s ease; }
+.bento-flecha { display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; border: 1px solid var(--color-border-strong); border-radius: 50%; font-size: 22px; color: var(--color-primary); transition: transform .18s ease; }
 .bento-bloque:hover .bento-flecha, .bento-bloque:focus-visible .bento-flecha { transform: translateX(4px); }
 .bento-dato { display: block; margin-top: 4px; font-size: 14px; color: var(--color-muted); font-variant-numeric: tabular-nums; }
-.bento-pie { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin-top: auto; }
+.bento-pie { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-top: auto; }
+.bento-miniatura .imagen-sustituta { min-height: 0; }
 .bento-miniaturas { display: flex; gap: 8px; list-style: none; padding: 0; margin: 0; }
 .bento-miniatura { width: 58px; height: 58px; border-radius: 10px; border: 1px solid var(--color-border); background: var(--color-surface);
   display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 4px; box-sizing: border-box; }
@@ -128,8 +141,8 @@ p { margin: 0; }
 
 /* Escenario del topo: celda central; reacciona al hover/foco de cada categoría */
 .escenario { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
-  min-height: 210px; padding: 16px 20px; box-sizing: border-box; border-radius: 16px; overflow: hidden; text-align: center;
-  background: radial-gradient(circle at 50% 42%, var(--color-surface) 0 38%, var(--color-surface-soft) 72%);
+  min-height: 244px; padding: 24px; box-sizing: border-box; border-radius: 24px; overflow: hidden; text-align: center;
+  background: var(--color-surface-soft);
   border: 1px solid var(--color-border); }
 .escenario-figura { position: relative; width: 150px; height: 150px; display: flex; align-items: center; justify-content: center; }
 .escenario-figura .mascota, .escenario-topo-img { width: 140px; height: 140px; object-fit: contain; animation: topo-entrar .28s ease both; }
@@ -154,11 +167,11 @@ p { margin: 0; }
 
 /* Ofertas recientes: tarjetas horizontales compactas en 2 columnas */
 .recientes { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.reciente { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 12px;
+.reciente { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 16px; align-items: center; padding: 20px; height: 100%; box-sizing: border-box;
   background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--r-tarjeta);
   color: var(--color-text); text-decoration: none; transition: border-color .15s ease; }
 .reciente:hover { border-color: var(--color-primary); }
-.reciente-miniatura { width: 72px; height: 72px; border-radius: 10px; background: var(--color-surface); border: 1px solid var(--color-border);
+.reciente-miniatura { width: 88px; height: 88px; border-radius: 14px; background: var(--color-surface); border: 1px solid var(--color-border);
   display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 6px; box-sizing: border-box; }
 .reciente-miniatura img { width: 100%; height: 100%; object-fit: contain; }
 .reciente-miniatura .imagen-sustituta { min-height: 0; border-radius: 8px; }
@@ -166,8 +179,8 @@ p { margin: 0; }
 .reciente-cuerpo { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .reciente-nombre { font-weight: 600; font-size: 15px; line-height: 1.35; }
 .reciente-tienda { color: var(--color-text); font-weight: 600; }
-.reciente-precio { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
-.reciente-precio .t-precio { font-size: 19px; }
+.reciente-precio { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px solid var(--color-border); padding-top: 14px; }
+.reciente-precio .t-precio { font-size: 26px; }
 
 /* Pastillas: el ahorro se dice con texto, nunca solo con color (§2) */
 .pastilla-ahorro { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: var(--r-pildora);
@@ -177,13 +190,18 @@ p { margin: 0; }
 
 /* Rejilla y tarjeta de producto */
 .rejilla { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; list-style: none; padding: 0; margin: 0; }
-.tarjeta { position: relative; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 16px; overflow: hidden;
+.tarjeta { position: relative; height: 100%; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 22px; overflow: hidden;
   transition: border-color .15s ease, box-shadow .15s ease; }
 .tarjeta:hover { border-color: var(--color-primary); box-shadow: var(--sombra-elevada); }
 .tarjeta-enlace { display: flex; flex-direction: column; color: var(--color-text); text-decoration: none; height: 100%; }
-.tarjeta-imagen { aspect-ratio: 1 / 1; background: var(--color-surface); display: flex; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box; }
+.tarjeta-imagen { aspect-ratio: 5 / 4; margin: 10px; border-radius: 14px; background: var(--color-surface); border-bottom: 1px solid var(--color-border); display: flex; align-items: center; justify-content: center; padding: 28px; box-sizing: border-box; }
 .tarjeta-imagen img { max-height: 100%; object-fit: contain; }
-.tarjeta-cuerpo { padding: 4px 18px 18px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.tarjeta-cuerpo { padding: 12px 22px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.tarjeta-precio-etiqueta { font-size: 12px; color: var(--color-muted); }
+.tarjeta-precio .t-precio { font-size: 28px; }
+.tarjeta-accion { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--color-border); font-size: 13px; font-weight: 700; color: var(--color-primary); }
+.tarjeta-accion > span { font-size: 20px; }
+.tarjeta:focus-within { outline: 3px solid var(--color-primary); outline-offset: 3px; }
 .tarjeta-marca { font-weight: 600; }
 .tarjeta-cuerpo .t-h3 { min-height: 2.8em; }
 .tarjeta-pie { margin-top: auto; padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }
@@ -296,21 +314,34 @@ p { margin: 0; }
   .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .detalle-columnas { grid-template-columns: 1fr; }
   .detalle-ofertas { position: static; max-height: none; }
-  .hero { grid-template-columns: minmax(0, 1fr) 200px; gap: 32px; }
+  .hero { grid-template-columns: minmax(0, 1fr) 240px; gap: 24px; }
 }
 @media (max-width: 1023px) {
   .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .escenario { grid-column: 1 / -1; order: -1; min-height: 190px; flex-direction: row; text-align: left; }
+  .bento-destacado { grid-column: auto; }
+  .bento-destacado .bento-titulo { font-size: 30px; }
+  .bento-destacado .bento-miniatura { width: 58px; height: 58px; }
 }
-@media (max-width: 760px) { .recientes { grid-template-columns: 1fr; } }
+@media (max-width: 760px) {
+  .recientes { grid-template-columns: 1fr; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-mascota-marco { flex-direction: row; border-radius: 24px; padding: 20px; gap: 16px; }
+  .hero-mascota { width: 112px; }
+  .hero-mascota-etiqueta { text-align: left; font-size: 24px; }
+  .hero-explorar { width: auto; border-top: 0; }
+  .bloque-cabecera { flex-direction: column; gap: 8px; }
+}
 @media (max-width: 599px) {
   .contenedor { padding: 0 16px; }
   .t-display { font-size: 38px; }
   .t-h1 { font-size: 28px; }
   .t-h2 { font-size: 24px; }
   .t-precio-xl { font-size: 34px; }
-  .hero { grid-template-columns: 1fr; gap: 0; padding: 20px 0 40px; }
-  .hero-mascota-marco { order: -1; width: 112px; padding: 14px; margin-bottom: 16px; justify-self: start; }
+  .hero { grid-template-columns: 1fr; gap: 24px; padding: 20px 0 40px; }
+  .hero-mascota-marco { flex-wrap: wrap; }
+  .hero-explorar { width: 100%; border-top: 1px solid var(--color-border-strong); }
+  .hero-antetitulo { margin-bottom: 20px; }
+  .bloque-cabecera .t-h2 { font-size: 30px; }
   .hero-bajada { font-size: 17px; }
   .buscador:not(.compacto) input { min-height: 52px; font-size: 17px; }
   .buscador:not(.compacto) .btn { padding: 0 16px; }
@@ -324,8 +355,8 @@ p { margin: 0; }
   .nav.abierto { display: flex; }
   .rejilla { grid-template-columns: 1fr; gap: 12px; }
   .tarjeta-enlace { flex-direction: row; }
-  .tarjeta-imagen { width: 112px; aspect-ratio: auto; flex-shrink: 0; padding: 10px; }
-  .tarjeta-cuerpo { padding: 14px 52px 14px 4px; }
+  .tarjeta-imagen { width: 88px; margin: 8px; aspect-ratio: auto; flex-shrink: 0; padding: 8px; border-bottom: 0; }
+  .tarjeta-cuerpo { padding: 60px 16px 16px 0; }
   .tarjeta-cuerpo .t-h3 { min-height: 0; }
   .detalle-info, .detalle-ofertas, .historial { padding: 16px; }
   .detalle-imagen { aspect-ratio: 4 / 3; }
@@ -336,7 +367,9 @@ p { margin: 0; }
 
 @media (max-width: 599px) {
   .bento { grid-template-columns: 1fr; gap: 12px; }
-  .bento-bloque { min-height: 0; padding: 16px; }
+  .bento-bloque { min-height: 210px; padding: 22px; }
+  .bento-destacado .bento-titulo { font-size: 30px; }
+  .escenario { flex-direction: row; text-align: left; }
   .escenario { min-height: 0; padding: 12px 16px; }
   .escenario-figura { width: 96px; height: 96px; flex-shrink: 0; }
   .escenario-figura .mascota, .escenario-topo-img { width: 92px; height: 92px; }
@@ -349,5 +382,7 @@ p { margin: 0; }
   .escenario *, .escenario-efecto, .escenario-topo-img { animation: none !important; transition: none !important; }
   .mascota, .mascota [data-parte] { animation: none !important; transition: none !important; }
   .btn, .buscador, .bento-bloque, .tarjeta, .reciente, .chip { transition: none; }
+  .bento-flecha { transition: none; }
+  .bento-bloque:hover, .bento-bloque:focus-visible, .bento-bloque:hover .bento-flecha, .bento-bloque:focus-visible .bento-flecha { transform: none; }
   * { scroll-behavior: auto !important; }
 }

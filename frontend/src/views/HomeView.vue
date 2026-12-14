@@ -4,7 +4,8 @@
   <div class="inicio">
     <section class="hero" aria-labelledby="hero-titulo">
       <div class="hero-texto">
-        <h1 id="hero-titulo" class="t-display">¿Dónde está más barato?</h1>
+        <p class="hero-antetitulo">Compara precios · Panamá</p>
+        <h1 id="hero-titulo" class="t-display">¿Dónde está<br /><em>más barato?</em></h1>
         <p class="hero-bajada">Busca un producto y compara lo que cobran las tiendas de Panamá, con la fecha de cada precio.</p>
         <Buscador @enfoque="(v) => (enfocado = v)" />
         <div class="rapidas">
@@ -17,18 +18,23 @@
         </div>
       </div>
       <div class="hero-mascota-marco">
+        <span class="hero-mascota-etiqueta">Tu próxima búsqueda<br />empieza aquí.</span>
         <Mascota class="hero-mascota" :estado="enfocado ? 'atento' : 'reposo'" />
+        <a class="hero-explorar" href="#categorias">Explora las categorías <span aria-hidden="true">↘</span></a>
       </div>
     </section>
 
     <section id="categorias" aria-labelledby="cat-titulo" class="bloque">
-      <h2 id="cat-titulo" class="t-h2">Explora por categoría</h2>
+      <div class="bloque-cabecera">
+        <h2 id="cat-titulo" class="t-h2">Explora por categoría</h2>
+        <span class="t-meta">Encuentra por dónde empezar</span>
+      </div>
       <EstadoVista :cargando="cats.cargando.value" :error="cats.error.value" :esqueletos="0" @reintentar="cats.cargar()">
         <nav aria-label="Categorías">
           <div class="bento">
             <template v-for="(c, i) in categoriasBento" :key="c.id">
               <EscenarioTopo v-if="i === 1" :activa="activa" :categorias="categoriasBento" />
-              <RouterLink :to="`/categoria/${c.id}`" class="bento-bloque"
+              <RouterLink :to="`/categoria/${c.id}`" class="bento-bloque" :class="{ 'bento-destacado': i === 0 }"
                           @mouseenter="activa = c" @mouseleave="activa = null" @focus="activa = c" @blur="activa = null">
                 <span class="bento-cabeza">
                   <span>
@@ -42,7 +48,7 @@
                 <span class="bento-pie">
                   <ul v-if="c.preview?.length" class="bento-miniaturas">
                     <li v-for="m in c.preview.slice(0, 3)" :key="m.id" class="bento-miniatura">
-                      <img :src="m.image" :alt="m.name" loading="lazy" width="58" height="58" />
+                      <ImagenProducto :src="m.image" :alt="m.name" />
                     </li>
                   </ul>
                   <span v-if="c.min_price != null" class="bento-desde">Desde {{ formatPrecio(c.min_price, c.currency) }}</span>
@@ -56,8 +62,10 @@
     </section>
 
     <section v-if="recientesConFecha.length" aria-labelledby="rec-titulo" class="bloque">
-      <h2 id="rec-titulo" class="t-h2">Ofertas recientes</h2>
-      <p class="t-meta bloque-bajada">Los últimos precios que capturamos, cada uno con su fecha de consulta.</p>
+      <div class="bloque-cabecera">
+        <h2 id="rec-titulo" class="t-h2">Ofertas recientes</h2>
+        <p class="t-meta">Los últimos precios que capturamos, cada uno con su fecha de consulta.</p>
+      </div>
       <ul class="recientes">
         <li v-for="o in recientesConFecha" :key="o.id">
           <RouterLink :to="`/producto/${o.product.id}`" class="reciente" data-testid="oferta-reciente">
@@ -92,7 +100,7 @@ import { formatPrecio, formatConsultado } from '@/services/formato'
 
 // Búsquedas que devuelven resultados con la captura actual de Panamá (propuesta, ajustable).
 const RAPIDAS = ['Televisor', 'Tylenol', 'Essence', 'Hisense']
-// Orden fijo del bento 3×2: el escenario del topo ocupa la celda 2 (fase 8).
+// Orden editorial: el escenario del topo sigue a la primera categoría.
 const ORDEN = ['electronicos', 'supermercado', 'hogar', 'maquillaje', 'medicamentos']
 const activa = ref(null)
 const enfocado = ref(false)

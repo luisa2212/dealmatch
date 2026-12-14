@@ -8,6 +8,7 @@
         <p v-if="marcaModelo" class="t-meta tarjeta-marca" data-testid="marca-modelo">{{ marcaModelo }}</p>
         <h3 class="t-h3 dos-lineas">{{ producto.name }}</h3>
         <div class="tarjeta-pie">
+          <span v-if="precio" class="tarjeta-precio-etiqueta">Desde</span>
           <p v-if="precio" class="tarjeta-precio">
             <span class="t-precio">{{ precio }}</span>
             <PastillaAhorro v-if="producto.has_best_price" etiqueta="Mejor precio" />
@@ -15,6 +16,7 @@
           <p v-else class="tarjeta-precio t-meta">Precio no disponible</p>
           <span v-if="producto.store_count > 0" class="pastilla-tiendas">{{ resumenTiendas }}</span>
           <p v-if="precio" class="t-meta t-fecha">{{ formatConsultado(producto.price_checked_at) }}</p>
+          <span class="tarjeta-accion">Ver precios <span aria-hidden="true">↗</span></span>
         </div>
       </div>
     </RouterLink>
