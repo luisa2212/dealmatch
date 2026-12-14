@@ -2,7 +2,9 @@
 <template>
   <div class="listado">
     <div class="listado-cabecera">
-      <h1 class="t-h1"><slot name="titulo" :total="datos?.count ?? 0" /></h1>
+      <slot name="encabezado">
+        <h1 class="t-h1"><slot name="titulo" :total="datos?.count ?? 0" /></h1>
+      </slot>
       <label class="orden">
         <span>Ordenar por</span>
         <select data-testid="orden" :value="orden" @change="$emit('ordenar', $event.target.value)">
