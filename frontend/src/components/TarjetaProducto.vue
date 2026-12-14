@@ -16,7 +16,7 @@
           <p v-else class="tarjeta-precio t-meta">Precio no disponible</p>
           <span v-if="producto.store_count > 0" class="pastilla-tiendas">{{ resumenTiendas }}</span>
           <p v-if="precio" class="t-meta t-fecha">{{ formatConsultado(producto.price_checked_at) }}</p>
-          <span class="tarjeta-accion">Ver precios <span aria-hidden="true">↗</span></span>
+          <span class="tarjeta-accion">Ver precios <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg></span>
         </div>
       </div>
     </RouterLink>

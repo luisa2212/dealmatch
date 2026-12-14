@@ -1,5 +1,13 @@
 <!-- Exploración por categoría (FLUJO-2, UI §3). -->
 <template>
+  <nav class="migas t-meta" aria-label="Ruta de navegación">
+    <RouterLink to="/">Inicio</RouterLink><span aria-hidden="true">/</span><RouterLink to="/#categorias">Categorías</RouterLink>
+    <span aria-hidden="true">/</span><span aria-current="page">{{ nombre }}</span>
+  </nav>
+  <nav v-if="cats.datos.value?.results.length" class="categorias-nav" aria-label="Explorar categorías">
+    <RouterLink v-for="categoria in cats.datos.value.results" :key="categoria.id" :to="`/categoria/${categoria.id}`"
+                :aria-current="String(categoria.id) === String(route.params.id) ? 'page' : undefined">{{ categoria.name }}</RouterLink>
+  </nav>
   <ListadoProductos :datos="c.datos.value" :cargando="c.cargando.value" :error="c.error.value" :orden="route.query.orden ?? ''"
                     @ordenar="(o) => navegar({ orden: o || undefined, pagina: undefined })" @pagina="(p) => navegar({ pagina: String(p) })" @reintentar="cargar">
     <template #titulo>{{ nombre }}</template>

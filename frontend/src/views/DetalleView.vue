@@ -3,12 +3,17 @@
   <EstadoVista :cargando="d.cargando.value" :error="d.error.value" :esqueletos="2" @reintentar="cargar">
     <article v-if="p" class="detalle">
       <nav class="migas t-meta" aria-label="Ruta de navegación">
-        <RouterLink to="/">Inicio</RouterLink> /
+        <RouterLink to="/">Inicio</RouterLink><span aria-hidden="true">/</span>
         <RouterLink v-if="p.category" :to="`/categoria/${p.category.id}`">{{ p.category.name }}</RouterLink>
       </nav>
       <header class="detalle-cabecera">
         <h1 class="t-h1">{{ p.name }}</h1>
         <p v-if="marcaModelo" class="t-meta">{{ marcaModelo }}</p>
+        <nav class="detalle-secciones" aria-label="En este producto">
+          <a href="#comparar-tiendas">Comparar tiendas</a>
+          <a href="#specs">Especificaciones</a>
+          <a v-if="h.datos.value" href="#historial">Historial de precios</a>
+        </nav>
         <p v-if="mejor" class="resumen-mejor">
           <span class="t-precio-xl">{{ formatPrecio(mejor.price, mejor.currency) }}</span>
           <span class="resumen-tienda">en {{ mejor.store.name }}</span>
@@ -32,7 +37,7 @@
             <p v-else class="t-meta">No hay especificaciones disponibles.</p>
           </section>
         </div>
-        <aside class="detalle-ofertas">
+        <aside id="comparar-tiendas" class="detalle-ofertas" aria-label="Comparación de precios">
           <ListaOfertas v-if="p.comparison?.offers?.length" :comparacion="p.comparison" />
           <p v-else class="t-meta">Todavía no hay precios de tiendas para este producto.</p>
         </aside>

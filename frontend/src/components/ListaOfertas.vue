@@ -19,7 +19,7 @@
         </p>
         <p v-if="o.comparable === false" class="t-meta">En otra moneda: no compite por el Mejor precio.</p>
         <p class="t-meta">{{ textoDisponibilidad(o.availability) }}</p>
-        <p class="t-meta">{{ formatConsultado(o.checked_at) }}</p>
+        <p class="t-meta oferta-fecha">{{ formatConsultado(o.checked_at) }}</p>
         <a :href="o.url" target="_blank" rel="noopener noreferrer" class="btn" :class="o.is_best_price ? 'btn-primario' : 'btn-secundario'">
           {{ o.source === 'dataset' ? 'Ver fuente de datos' : `Ir a ${o.store.name}` }}
           <span class="solo-lectores">(se abre en otra pestaña)</span>
