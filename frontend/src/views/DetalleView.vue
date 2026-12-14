@@ -3,8 +3,11 @@
   <EstadoVista :cargando="d.cargando.value" :error="d.error.value" :esqueletos="2" @reintentar="cargar">
     <article v-if="p" class="detalle">
       <nav class="migas t-meta" aria-label="Ruta de navegación">
-        <RouterLink to="/">Inicio</RouterLink><span aria-hidden="true">/</span>
-        <RouterLink v-if="p.category" :to="`/categoria/${p.category.id}`">{{ p.category.name }}</RouterLink>
+        <ol>
+          <li><RouterLink to="/">Inicio</RouterLink></li>
+          <li v-if="p.category"><RouterLink :to="`/categoria/${p.category.id}`">{{ p.category.name }}</RouterLink></li>
+          <li><span aria-current="page">{{ p.name }}</span></li>
+        </ol>
       </nav>
       <header class="detalle-cabecera">
         <h1 class="t-h1">{{ p.name }}</h1>

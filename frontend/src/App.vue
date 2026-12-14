@@ -4,10 +4,7 @@
     <header class="encabezado" @keydown.esc="cerrarMenu">
       <div class="contenedor encabezado-fila">
         <RouterLink to="/" class="logo">
-          <picture>
-            <source media="(max-width: 600px)" srcset="/marca/logo-compacto.svg" />
-            <img class="logo-horizontal" src="/marca/logo-horizontal.svg" alt="DealMatch" />
-          </picture>
+          <img class="logo-horizontal" src="/marca/logo-horizontal.svg" alt="DealMatch — inicio" />
         </RouterLink>
         <Buscador v-if="route.name !== 'inicio'" compacto class="encabezado-buscador" />
         <nav id="navegacion-principal" class="nav" :class="{ abierto: menu }" aria-label="Principal">
@@ -26,9 +23,21 @@
       <div class="contenedor"><router-view /></div>
     </v-main>
     <footer class="pie t-meta">
-      <div class="contenedor">
-        Precios capturados una sola vez para esta demostración, cada uno con su fecha de consulta.
-        Fuentes: páginas públicas de tiendas en Panamá y datos abiertos de ACODECO.
+      <div class="contenedor pie-contenido">
+        <div class="pie-presentacion">
+          <RouterLink to="/" class="pie-marca">DealMatch</RouterLink>
+          <p>Compara precios de tiendas en Panamá.</p>
+        </div>
+        <nav class="pie-nav" aria-label="Navegación del pie">
+          <RouterLink to="/">Inicio</RouterLink>
+          <RouterLink to="/#categorias">Categorías</RouterLink>
+          <RouterLink to="/favoritos">Favoritos</RouterLink>
+        </nav>
+        <div class="pie-fuentes">
+          <h2>Sobre los precios</h2>
+          <p>Precios capturados una sola vez para esta demostración, cada uno con su fecha de consulta.</p>
+          <p>Fuentes: páginas públicas de tiendas en Panamá y datos abiertos de ACODECO.</p>
+        </div>
       </div>
     </footer>
   </v-app>

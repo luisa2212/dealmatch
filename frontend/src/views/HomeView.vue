@@ -18,7 +18,7 @@
         </div>
       </div>
       <div class="hero-mascota-marco">
-        <span class="hero-mascota-etiqueta">Tu próxima búsqueda<br />empieza aquí.</span>
+        <span class="hero-mascota-etiqueta">Tu próxima búsqueda empieza aquí.</span>
         <Mascota class="hero-mascota" :estado="enfocado ? 'atento' : 'reposo'" />
         <a class="hero-explorar" href="#categorias">Explora las categorías <span aria-hidden="true">↘</span></a>
       </div>
