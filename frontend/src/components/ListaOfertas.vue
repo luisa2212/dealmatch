@@ -3,7 +3,7 @@
   <section class="ofertas" aria-labelledby="ofertas-titulo">
     <h2 id="ofertas-titulo" class="t-h2">Precios en tiendas</h2>
     <p class="t-meta">{{ subtitulo }}</p>
-    <ol class="lista-ofertas">
+    <ol class="lista-ofertas" tabindex="0" aria-label="Ofertas por tienda; lista desplazable en escritorio">
       <li v-for="o in comparacion.offers" :key="o.id" class="oferta" :class="{ mejor: o.is_best_price }" data-testid="oferta">
         <p v-if="o.is_best_price" class="oferta-mejor"><PastillaAhorro /></p>
         <div class="oferta-fila">
