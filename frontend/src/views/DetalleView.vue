@@ -25,7 +25,7 @@
       </header>
       <div class="detalle-columnas">
         <div class="detalle-info">
-          <div class="detalle-imagen"><ImagenProducto :src="imagenActual" :alt="p.name" /></div>
+          <div class="detalle-imagen"><ImagenProducto :src="imagenActual" :alt="p.name" :categoria-slug="p.category?.slug ?? ''" /></div>
           <div v-if="p.images.length > 1" class="galeria" data-testid="galeria" aria-label="Galería de imágenes">
             <button v-for="(img, i) in p.images" :key="img" type="button" :aria-label="`Ver imagen ${i + 1} de ${p.images.length}`"
                     :aria-pressed="i === imagen ? 'true' : 'false'" @click="imagen = i"><img :src="img" alt="" /></button>
