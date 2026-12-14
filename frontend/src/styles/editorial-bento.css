@@ -320,17 +320,11 @@ p { margin: 0; }
 .historial-vistas button { min-height: 44px; padding: 8px 20px; border: 1px solid var(--color-border-strong); border-radius: var(--r-control); background: var(--color-surface); color: var(--color-text); font: 600 15px/1.4 var(--font-sans); cursor: pointer; }
 .historial-vistas button:hover { border-color: var(--color-primary); }
 .historial-vistas button[aria-pressed="true"] { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-surface); }
-.historial-punto { flex-shrink: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--color-primary); }
-.historial-grafico { overflow-x: auto; padding: 4px; }
-.historial-grafico:focus-visible { outline-offset: -3px; }
-.historial-matriz { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
-.historial-matriz th, .historial-matriz td { min-width: 168px; padding: 18px 16px; border-bottom: 1px solid var(--color-border); text-align: center; vertical-align: middle; }
-.historial-matriz thead th { font-weight: 500; color: var(--color-muted); background: var(--color-surface-soft); }
-.historial-matriz th:first-child { position: sticky; left: 0; z-index: 1; min-width: 120px; max-width: 180px; overflow-wrap: anywhere; text-align: left; background: var(--color-surface); border-right: 1px solid var(--color-border); }
-.historial-captura { display: flex; flex-direction: column; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
-.historial-captura + .historial-captura { margin-top: 16px; }
-.historial-captura strong { font-size: 17px; }
-.historial-hueco { color: var(--color-muted); }
+.historial-lienzo { position: relative; height: clamp(300px, 42vw, 420px); width: 100%; min-width: 0; margin-top: 16px; }
+.historial-leyenda { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.historial-leyenda button { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px; min-height: 44px; max-width: 100%; padding: 8px 12px; border: 1px solid var(--color-border-strong); border-radius: var(--r-control); background: var(--color-surface); color: var(--color-text); font: 600 14px/1.4 var(--font-sans); overflow-wrap: anywhere; cursor: pointer; }
+.historial-leyenda button:hover, .historial-leyenda button[aria-pressed="true"] { border-color: var(--color-primary); background: var(--color-surface-soft); }
+.historial-muestra { width: 12px; height: 12px; flex-shrink: 0; border-radius: 50%; }
 .leyenda { list-style: none; padding: 0; margin: 16px 0; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; }
 .leyenda li { display: inline-flex; align-items: center; gap: 6px; }
 .registros { margin-top: 20px; overflow-x: auto; border-top: 1px solid var(--color-border); }
