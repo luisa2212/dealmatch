@@ -260,8 +260,11 @@ p { margin: 0; }
 .migas li + li::before { content: ''; width: 6px; height: 6px; border-top: 1px solid currentColor; border-right: 1px solid currentColor; transform: rotate(45deg); flex-shrink: 0; }
 .migas [aria-current="page"] { color: var(--color-text); font-weight: 600; overflow-wrap: anywhere; padding: 12px 0; }
 .migas a { display: inline-flex; align-items: center; min-width: 0; min-height: 44px; overflow-wrap: anywhere; }
-.selector-categoria { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 16px; font-size: 15px; font-weight: 600; }
-.selector-categoria select { min-height: 48px; max-width: 100%; min-width: min(260px, 100%); padding: 10px 16px; border: 1px solid var(--color-border-strong); border-radius: var(--r-control); background: var(--color-surface); color: var(--color-text); font: inherit; }
+.listado-categoria .listado-cabecera { align-items: center; gap: 16px 32px; }
+.categoria-titulo { flex: 1 1 280px; min-width: 0; }
+.selector-categoria { display: block; }
+.selector-categoria select { display: block; appearance: auto; width: 100%; min-width: 0; min-height: 56px; padding: 8px 12px; border: 1px solid var(--color-border-strong); border-radius: var(--r-control); background: var(--color-surface); color: var(--color-text); font: 600 clamp(26px, 3vw, 36px)/1.2 var(--font-display); cursor: pointer; }
+.listado-categoria .orden { flex: 0 1 auto; flex-wrap: wrap; }
 .detalle-cabecera { padding: 32px; margin: 16px 0 24px; background: var(--color-ink); color: #fff; border-radius: var(--r-bento); }
 .detalle-cabecera .t-h1 { max-width: 28ch; font-size: clamp(30px, 4vw, 48px); }
 .detalle-cabecera > .t-meta, .detalle-cabecera .resumen-tienda { color: #CCDCD9; }
@@ -415,6 +418,9 @@ html { scrollbar-color: var(--color-muted) var(--color-background); }
   .listado-cabecera { padding: 24px 20px; }
   .orden { flex-wrap: wrap; max-width: 100%; }
   .orden select { max-width: 100%; }
+  .listado-categoria .categoria-titulo, .listado-categoria .orden { flex-basis: 100%; }
+  .listado-categoria .orden { justify-content: space-between; }
+  .listado-categoria .orden select { flex: 1 1 180px; min-width: 0; }
   .tarjeta-imagen { margin: 0; }
   .tarjeta-cuerpo { padding: 60px 16px 16px; }
   .paginacion { flex-wrap: wrap; }
