@@ -37,9 +37,16 @@
         </template>
       </div>
       <div id="historial-tabla" v-show="vista === 'tabla'" class="registros">
+        <label class="historial-selector historial-orden">
+          <span>Ordenar registros</span>
+          <select v-model="ordenTabla">
+            <option value="fecha">Fecha de consulta (orden original)</option>
+            <option value="precio-desc">Precio: mayor a menor</option>
+          </select>
+        </label>
         <table data-testid="tabla-historial">
           <caption class="solo-lectores">Todos los registros de precio por fecha y tienda</caption>
-          <thead><tr><th scope="col">Fecha de consulta</th><th scope="col">Tienda</th><th scope="col" class="n">Precio</th></tr></thead>
+          <thead><tr><th scope="col" :aria-sort="ordenTabla === 'fecha' ? 'ascending' : undefined">Fecha de consulta</th><th scope="col">Tienda</th><th scope="col" class="n" :aria-sort="ordenTabla === 'precio-desc' ? 'descending' : undefined">Precio</th></tr></thead>
           <tbody>
             <tr v-for="(r, i) in ordenados" :key="i">
               <td>{{ formatConsultado(r.checked_at) }}</td><td>{{ r.store?.name }}</td>
@@ -63,6 +70,7 @@ Chart.register(LineController, LineElement, PointElement, LinearScale, Tooltip)
 const props = defineProps({ registros: { type: Array, default: () => [] }, abierto: Boolean })
 const vista = ref(props.abierto ? 'tabla' : 'grafica')
 const seleccion = ref('todas')
+const ordenTabla = ref('fecha')
 const ocultas = ref([])
 const lienzo = ref(null)
 let grafico
@@ -74,7 +82,17 @@ const graficas = computed(() => todas.value.map((s, indice) => ({
 })).filter((s) => s.puntos.length && (seleccion.value === 'todas' || String(s.indice) === seleccion.value)))
 const activas = computed(() => graficas.value.filter((s) => !ocultas.value.includes(s.indice)))
 const hayOtrasMonedas = computed(() => props.registros.some((r) => r.currency && r.currency !== 'USD'))
-const ordenados = computed(() => [...props.registros].sort((a, b) => new Date(a.checked_at) - new Date(b.checked_at)))
+function precioOrden(registro) {
+  const precio = registro.price
+  return precio !== null && precio !== undefined && precio !== '' && Number.isFinite(Number(precio))
+    ? Number(precio) : Number.NEGATIVE_INFINITY
+}
+const ordenados = computed(() => {
+  const registros = [...props.registros].sort((a, b) => new Date(a.checked_at) - new Date(b.checked_at))
+  return ordenTabla.value === 'precio-desc'
+    ? registros.sort((a, b) => (precioOrden(b) - precioOrden(a)) || 0)
+    : registros
+})
 const COLORES = ['#096B66', '#244B79', '#A94D29', '#75468A', '#556322', '#9A3556', '#3F5F76', '#594B3D']
 const FORMAS = ['circle', 'rect', 'triangle', 'rectRot', 'crossRot', 'star', 'cross', 'rectRounded']
 const color = (i) => COLORES[i % COLORES.length]
