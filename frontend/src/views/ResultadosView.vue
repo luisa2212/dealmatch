@@ -1,7 +1,10 @@
 <!-- Resultados de búsqueda (FLUJO-1, UI §3). Consulta, orden y página viven en la URL. -->
 <template>
   <nav class="migas t-meta" aria-label="Ruta de navegación">
-    <RouterLink to="/">Inicio</RouterLink><span aria-hidden="true">/</span><span aria-current="page">Búsqueda</span>
+    <ol>
+      <li><RouterLink to="/">Inicio</RouterLink></li>
+      <li><span aria-current="page">Búsqueda</span></li>
+    </ol>
   </nav>
   <ListadoProductos :datos="c.datos.value" :cargando="c.cargando.value" :error="c.error.value" :orden="route.query.orden ?? ''"
                     @ordenar="(o) => navegar({ orden: o || undefined, pagina: undefined })" @pagina="(p) => navegar({ pagina: String(p) })" @reintentar="cargar">
