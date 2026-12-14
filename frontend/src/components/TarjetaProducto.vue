@@ -10,7 +10,7 @@
         <div class="tarjeta-pie">
           <p v-if="precio" class="tarjeta-precio">
             <span class="t-precio">{{ precio }}</span>
-            <PastillaAhorro v-if="producto.has_best_price" :etiqueta="`Mejor precio entre ${tiendas}`" />
+            <PastillaAhorro v-if="producto.has_best_price" etiqueta="Mejor precio" />
           </p>
           <p v-else class="tarjeta-precio t-meta">Precio no disponible</p>
           <span v-if="producto.store_count > 0" class="pastilla-tiendas">{{ resumenTiendas }}</span>
