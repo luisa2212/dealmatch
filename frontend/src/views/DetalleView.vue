@@ -40,7 +40,7 @@
             <p v-else class="t-meta">No hay especificaciones disponibles.</p>
           </section>
         </div>
-        <aside id="comparar-tiendas" class="detalle-ofertas" aria-label="Comparación de precios">
+        <aside id="comparar-tiendas" class="detalle-ofertas" tabindex="0" aria-label="Comparación de precios; panel desplazable en escritorio">
           <ListaOfertas v-if="p.comparison?.offers?.length" :comparacion="p.comparison" />
           <p v-else class="t-meta">Todavía no hay precios de tiendas para este producto.</p>
         </aside>
