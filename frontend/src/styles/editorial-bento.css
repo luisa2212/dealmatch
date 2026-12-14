@@ -275,7 +275,7 @@ p { margin: 0; }
 .detalle-cabecera > .t-meta { margin-top: 6px; }
 .resumen-mejor { display: flex; align-items: center; gap: 12px 20px; margin-top: 24px; padding-top: 24px; border-top: 1px solid #50656D; flex-wrap: wrap; }
 .resumen-tienda { font: 600 17px/1.3 var(--font-sans); color: var(--color-muted); }
-.detalle-columnas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
+.detalle-columnas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
 .detalle-info { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--r-bento); padding: 24px; }
 .detalle-imagen { background: var(--color-surface); aspect-ratio: 1 / 1; max-height: 480px; display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; }
 .detalle-imagen img { max-height: 100%; object-fit: contain; }
@@ -291,7 +291,8 @@ p { margin: 0; }
 
 /* Comparativa por tienda */
 .detalle-ofertas { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--r-bento);
-  padding: 24px; min-width: 0; }
+  padding: 24px; min-width: 0; max-height: min(720px, calc(100dvh - 128px)); overflow-y: auto; }
+.detalle-ofertas:focus-visible { outline-offset: 3px; }
 .lista-ofertas { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-direction: column; gap: 10px; }
 .oferta { padding: 20px 0; display: flex; flex-direction: column; gap: 6px; border-bottom: 1px solid var(--color-border); }
 .oferta.mejor { padding: 20px; background: var(--color-success-bg); border: 1.5px solid var(--color-primary); border-radius: 14px; }
@@ -309,10 +310,6 @@ p { margin: 0; }
 /* Historial */
 .historial { margin: 24px 0; padding: 24px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--r-bento); }
 .historial-explicacion { margin-top: 12px; max-width: 65ch; color: var(--color-muted); font-size: 14px; }
-.historial-resumen { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 20px 32px; list-style: none; margin: 24px 0; padding: 0; }
-.historial-resumen li { min-width: 0; padding-top: 16px; border-top: 1px solid var(--color-border); overflow-wrap: anywhere; }
-.historial-resumen .t-h3 { margin-bottom: 8px; }
-.historial-resumen .t-precio { margin: 6px 0 10px; }
 .historial-selector { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding-top: 20px; border-top: 1px solid var(--color-border); font-size: 15px; font-weight: 600; }
 .historial-selector select { appearance: auto; min-width: 0; max-width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--color-border-strong); border-radius: var(--r-control); background: var(--color-surface); color: var(--color-text); font: inherit; }
 .historial-serie { margin-top: 20px; }
@@ -327,7 +324,8 @@ p { margin: 0; }
 .historial-trazo { flex-shrink: 0; width: 24px; border-top: 2px solid var(--color-primary); }
 .historial-grafico { overflow-x: auto; padding: 4px; }
 .historial-grafico:focus-visible { outline-offset: -3px; }
-.historial-grafico .grafico { display: block; min-width: 600px; }
+.historial-grafico .grafico { display: block; min-width: 100%; max-height: none; }
+.grafico .grafico-valor { font-weight: 700; fill: var(--color-text); }
 .leyenda { list-style: none; padding: 0; margin: 16px 0; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; }
 .leyenda li { display: inline-flex; align-items: center; gap: 6px; }
 .grafico { width: 100%; height: auto; max-height: 300px; background: var(--color-surface); }
@@ -381,7 +379,7 @@ html { scrollbar-color: var(--color-muted) var(--color-background); }
   .encabezado-buscador { order: 3; flex-basis: 100%; max-width: none; }
   .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .detalle-columnas { grid-template-columns: 1fr; }
-  .detalle-ofertas { position: static; max-height: none; }
+  .detalle-ofertas { position: static; max-height: none; overflow-y: visible; }
   .hero { grid-template-columns: minmax(0, 1fr) 240px; gap: 24px; }
 }
 @media (max-width: 1023px) {
